@@ -34,3 +34,7 @@ Conventions that span files:
 
 - `main`: stable
 - `dev`: active development
+
+## Workflow
+
+After each code change, commit it and push it right away without asking. Work on `dev` (or a feature branch). Never commit directly to `main`.
