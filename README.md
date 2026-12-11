@@ -29,12 +29,12 @@ The dev server runs at http://localhost:5173 with hot module replacement.
 ## Project structure
 
 ```
-├── public/          # Static assets copied as-is
+├── public/              # Static assets copied as-is (favicon, icons)
 ├── src/
-│   ├── assets/      # Assets imported from code
-│   ├── main.js      # App entry point
-│   ├── counter.js   # Example module
-│   └── style.css    # Global styles
+│   ├── main.js          # App entry point: renders the page and wires up behaviour
+│   ├── content.js       # All page copy and data
+│   ├── illustrations.js # Inline SVG illustrations, looked up by name
+│   └── style.css        # Global styles
 ├── index.html       # HTML entry (single page)
 └── package.json
 ```
