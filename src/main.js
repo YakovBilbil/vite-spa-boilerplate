@@ -223,7 +223,7 @@ const mount = (c) => {
   }
   const schedule = () => {
     clearInterval(timer)
-    if (playing) timer = setInterval(() => show(index + 1), 5000)
+    if (playing) timer = setInterval(() => show(index + 1), 6500)
     toggle.textContent = playing ? '❚❚' : '▶'
     toggle.setAttribute('aria-label', playing ? c.ui.pause : c.ui.play)
   }
