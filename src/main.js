@@ -46,9 +46,9 @@ ${sketchDefs}
 
 <main id="top">
   <section class="banner">
-    <div class="banner__grid" data-speed="-0.25" aria-hidden="true"></div>
-    <div class="banner__wash" data-speed="-0.15" aria-hidden="true"><span></span><span></span></div>
-    <div class="banner__skyline" data-speed="-0.06" aria-hidden="true">${illustration('skyline')}</div>
+    <div class="banner__grid" aria-hidden="true"></div>
+    <div class="banner__wash" aria-hidden="true"><span></span><span></span></div>
+    <div class="banner__skyline" aria-hidden="true">${illustration('skyline')}</div>
     <div class="banner__content">
       <span class="kicker">${banner.eyebrow}</span>
       <h1>${banner.title.map((t) => `<span class="line">${t}</span>`).join('')}</h1>
@@ -260,9 +260,8 @@ const mount = (c) => {
     layers.forEach((el) => {
       const r = el.parentElement.getBoundingClientRect()
       if (r.bottom < -vh || r.top > 2 * vh) return
-      // Banner layers start at rest and move with scroll; others move relative to the viewport centre
-      const distance = el.parentElement.classList.contains('banner') ? -window.scrollY : r.top + r.height / 2 - vh / 2
-      const shift = distance * el.dataset.speed
+      // Layers move relative to the viewport centre (the banner itself stays still)
+      const shift = (r.top + r.height / 2 - vh / 2) * el.dataset.speed
       el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`
     })
   }
