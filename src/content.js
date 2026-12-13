@@ -23,6 +23,17 @@ export const banner = {
   title: ['Spring 2027', 'Design Consultations'],
   text: ['Reserve an on-site consultation and receive a', 'complimentary concept sketch of your space.*'],
   cta: { label: 'Book now', action: 'contact' },
+  prompt: '~/atelier-noa $ design',
+  typed: ['homes', 'interiors', 'workplaces', 'courtyards', 'light'],
+}
+
+// Code-comment labels shown above section headings, keyed by section id.
+export const kickers = {
+  architecture: '// 01 · architecture',
+  interiors: '// 02 · interiors',
+  projects: '// 03 · selected_work',
+  process: '// 04 · process()',
+  studio: '// 05 · contact',
 }
 
 export const heroes = [

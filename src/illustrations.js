@@ -2,7 +2,66 @@
 const svg = (vb, body, cls = '') =>
   `<svg class="art ${cls}" viewBox="${vb}" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${body}</svg>`
 
+// A path that draws itself in (see .draw in style.css); delay in seconds.
+const draw = (d, delay, extra = '') => `<path class="draw" pathLength="1" style="--d:${delay}s" d="${d}" ${extra}/>`
+const floors = (x1, x2, top, bottom, step) =>
+  Array.from({ length: Math.floor((bottom - top) / step) }, (_, i) => `M${x1} ${top + (i + 1) * step} H${x2}`).join(' ')
+const lattice = (x1, x2, top, bottom, step) =>
+  `M${x1} ${bottom} ` + Array.from({ length: Math.floor((bottom - top) / step) }, (_, i) => `L${i % 2 ? x1 : x2} ${bottom - (i + 1) * step}`).join(' ')
+const windows = (x, y, cols, rows, w, h, gx, gy, seed) =>
+  Array.from({ length: cols * rows }, (_, i) => {
+    const r = (i * 37 + seed * 11) % 17
+    return r % 3 ? '' : `<rect class="win" style="--w:${(r * 0.37).toFixed(2)}s" x="${x + (i % cols) * gx}" y="${y + Math.floor(i / cols) * gy}" width="${w}" height="${h}"/>`
+  }).join('')
+
 const art = {
+  // Banner: blueprint skyline that draws itself, with a working crane and flickering windows
+  skyline: () => svg('0 0 1200 380', `
+    <g transform="translate(0 -10)" fill="none" stroke="#8fbfff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      ${draw('M0 340 H1200', 0)}
+      ${draw('M120 340 V110 H210 V340', 0.2)}
+      ${draw(floors(120, 210, 110, 340, 23), 0.7, 'stroke-opacity=".35"')}
+      ${draw('M150 110 V340 M180 110 V340', 0.8, 'stroke-opacity=".25"')}
+      ${draw('M165 110 V70', 1.1)}
+      ${draw('M260 340 V240 L330 185 L400 240 V340', 0.4)}
+      ${draw('M300 340 V290 H330 V340 M350 255 H380 V285 H350 Z', 1.0, 'stroke-opacity=".6"')}
+      ${draw(lattice(424, 436, 60, 340, 20), 0.9, 'stroke-opacity=".7"')}
+      ${draw('M424 340 V50 M436 340 V50 M380 50 H660 M380 60 H436 M430 50 L430 30 L380 50 M430 30 L660 50', 1.3)}
+      <rect x="382" y="58" width="22" height="14" fill="#8fbfff" fill-opacity=".25" class="fade" style="--d:2s"/>
+      <g class="crane-trolley fade" style="--d:2.2s">
+        <rect x="462" y="47" width="16" height="7" fill="#8fbfff" stroke="none"/>
+        <path d="M470 54 V140" stroke-opacity=".7"/>
+        <path d="M464 140 h12 M470 140 v6 a4 4 0 1 0 4 4" />
+        <rect x="446" y="155" width="48" height="6" fill="#f2c38a" stroke="none"/>
+      </g>
+      ${draw('M470 340 V250 H660 V340', 0.5)}
+      ${draw('M520 250 V180 H760 V250 H660', 0.8)}
+      ${draw('M540 195 H740 V235 H540 Z M606 195 V235 M673 195 V235', 1.2, 'stroke-opacity=".6"')}
+      ${draw('M490 270 H600 V340', 1.1, 'stroke-opacity=".6"')}
+      ${draw('M820 340 V80 L860 50 L900 80 V340', 0.3)}
+      ${draw(floors(820, 900, 80, 340, 26), 0.9, 'stroke-opacity=".3"')}
+      ${draw('M960 340 V250 A60 60 0 0 1 1080 250 V340', 0.6)}
+      ${draw('M990 340 V270 A30 30 0 0 1 1050 270 V340', 1.0, 'stroke-opacity=".6"')}
+      ${draw('M1100 340 V280 H1180 V340 M1100 300 H1180', 0.7)}
+      <g fill="#f2c38a" stroke="none">
+        ${windows(128, 118, 3, 9, 18, 10, 28, 23, 1)}
+        ${windows(828, 90, 3, 9, 16, 12, 24, 26, 4)}
+        ${windows(548, 203, 3, 1, 50, 24, 67, 0, 2)}
+      </g>
+    </g>
+    <g fill="none" stroke="#f2c38a" stroke-width="1" stroke-linecap="round">
+      ${draw('M120 350 H210 M120 344 V356 M210 344 V356', 1.6)}
+      ${draw('M915 70 V330 M909 70 H921 M909 330 H921', 1.8)}
+      ${draw('M470 350 H760 M470 344 V356 M760 344 V356', 1.7)}
+    </g>
+    <g fill="#f2c38a" font-family="JetBrains Mono, monospace" font-size="11" class="fade" style="--d:2.4s">
+      <text x="165" y="372" text-anchor="middle">9.00 m</text>
+      <text x="615" y="372" text-anchor="middle">29.00 m</text>
+      <text x="930" y="205">64.0 m</text>
+      <text x="1180" y="372" text-anchor="end" fill-opacity=".6">PLAN 01 · ELEV. SOUTH · 1:200</text>
+    </g>
+  `, 'skyline'),
+
   house: () => svg('0 0 640 360', `
     <defs>
       <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7ee"/><stop offset="1" stop-color="#f5f5f7"/></linearGradient>
@@ -79,7 +138,7 @@ const art = {
     <rect x="230" y="90" width="70" height="190" fill="#2a3138"/>
     ${Array.from({ length: 11 }, (_, i) => `<line x1="120" y1="${60 + i * 20}" x2="230" y2="${60 + i * 20}" stroke="#d9e4ec" stroke-opacity=".35"/>`).join('')}
     ${Array.from({ length: 4 }, (_, i) => `<line x1="${142 + i * 22}" y1="40" x2="${142 + i * 22}" y2="280" stroke="#d9e4ec" stroke-opacity=".25"/>`).join('')}
-    ${Array.from({ length: 8 }, (_, i) => `<rect x="244" y="${105 + i * 22}" width="42" height="10" fill="#f2c38a" opacity="${i % 3 ? 0.85 : 0.3}"/>`).join('')}
+    ${Array.from({ length: 8 }, (_, i) => `<rect class="win" style="--w:${(i * 0.9) % 4}s" x="244" y="${105 + i * 22}" width="42" height="10" fill="#f2c38a"/>`).join('')}
     <rect x="80" y="280" width="260" height="4" fill="#86868b"/>
   `),
 
@@ -101,8 +160,8 @@ const art = {
       <path d="M140 70 L260 130 M260 70 L140 130 M200 40 V160" stroke-opacity=".35"/>
       <path d="M110 125 v95 M140 140 v95 M170 155 v95" stroke-opacity=".35"/>
     </g>
-    <g fill="#1d1d1f"><circle cx="200" cy="40" r="5"/><circle cx="320" cy="100" r="5"/><circle cx="80" cy="100" r="5"/><circle cx="200" cy="160" r="5"/><circle cx="80" cy="210" r="5"/><circle cx="200" cy="270" r="5"/><circle cx="320" cy="210" r="5"/></g>
-  `),
+    <g fill="#1d1d1f" class="vertices"><circle cx="200" cy="40" r="5"/><circle cx="320" cy="100" r="5"/><circle cx="80" cy="100" r="5"/><circle cx="200" cy="160" r="5"/><circle cx="80" cy="210" r="5"/><circle cx="200" cy="270" r="5"/><circle cx="320" cy="210" r="5"/></g>
+  `, 'art--float'),
 
   leaf: () => svg('0 0 400 300', `
     <path d="M60 220 L200 120 L340 220" fill="none" stroke="#1d1d1f" stroke-width="6" stroke-linejoin="round"/>

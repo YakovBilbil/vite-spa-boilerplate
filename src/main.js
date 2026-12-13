@@ -1,5 +1,5 @@
 import './style.css'
-import { studio, nav, banner, heroes, tiles, projects, cards, process, footnotes, footer } from './content.js'
+import { studio, nav, banner, kickers, heroes, tiles, projects, cards, process, footnotes, footer } from './content.js'
 import { illustration } from './illustrations.js'
 
 const button = (b, variant) => {
@@ -11,10 +11,13 @@ const button = (b, variant) => {
 }
 const buttons = (p, s) => `<div class="actions">${button(p, 'primary')}${button(s, 'secondary')}</div>`
 const lines = (arr) => arr.map((l) => `<span class="line">${l}</span>`).join(' ')
+const kicker = (id) => (kickers[id] ? `<span class="kicker">${kickers[id]}</span>` : '')
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const logo = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z" fill="currentColor"/></svg>`
 
 document.querySelector('#app').innerHTML = `
+<div class="progress" aria-hidden="true"></div>
 <div class="notice" role="region" aria-label="Notice">
   <p>Now accepting new residential and commercial projects for 2027.</p>
   <div class="notice__actions">
@@ -37,21 +40,28 @@ document.querySelector('#app').innerHTML = `
 
 <main id="top">
   <section class="banner">
-    <div class="banner__lines" aria-hidden="true"></div>
-    <div class="banner__content">
+    <div class="banner__grid" data-speed="-0.35" aria-hidden="true"></div>
+    <div class="banner__orbs" data-speed="-0.2" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="banner__skyline" data-speed="-0.08" aria-hidden="true">${illustration('skyline')}</div>
+    <div class="banner__content" data-speed="-0.3">
       <span class="pill">${banner.eyebrow}</span>
       <h1>${banner.title.map((t) => `<span class="line">${t}</span>`).join('')}</h1>
+      <p class="banner__prompt" aria-label="We design ${banner.typed.join(', ')}.">
+        <span aria-hidden="true">${banner.prompt} <span class="typed">${banner.typed[0]}</span><span class="caret"></span></span>
+      </p>
       <p>${lines(banner.text)}</p>
       <div class="actions">${button(banner.cta, 'primary')}</div>
     </div>
+    <span class="banner__coords" aria-hidden="true">N 32.0853° · E 34.7818°</span>
   </section>
 
   ${heroes.map((h) => `
   <section class="hero ${h.tone ? `tone-${h.tone}` : ''}" id="${h.id}">
+    ${kicker(h.id)}
     <h2>${h.title}</h2>
     <p class="hero__text">${h.text}</p>
     ${buttons(h.primary, h.secondary)}
-    <div class="hero__art">${illustration(h.art)}</div>
+    <div class="hero__art" data-speed="0.06">${illustration(h.art)}</div>
   </section>`).join('')}
 
   <section class="grid" id="services" aria-label="Services">
@@ -65,7 +75,7 @@ document.querySelector('#app').innerHTML = `
   </section>
 
   <section class="gallery" id="projects" aria-roledescription="carousel" aria-label="Selected projects">
-    <h2 class="section-title">${projects.heading}</h2>
+    <div class="section-head">${kicker('projects')}<h2 class="section-title">${projects.heading}</h2></div>
     <div class="gallery__viewport">
       <div class="gallery__track">
         ${projects.slides.map((s, i) => `
@@ -94,13 +104,14 @@ document.querySelector('#app').innerHTML = `
   </section>
 
   <section class="process" id="process">
-    <h2 class="section-title">How we work.</h2>
+    <div class="section-head">${kicker('process')}<h2 class="section-title">How we work.</h2></div>
     <ol class="process__steps">
       ${process.map((p) => `<li><span class="process__num">${p.step}</span><h3>${p.title}</h3><p>${p.text}</p></li>`).join('')}
     </ol>
   </section>
 
   <section class="studio" id="studio">
+    ${kicker('studio')}
     <h2>Let’s design something<br>that lasts.</h2>
     <p>${studio.address} · <a href="mailto:${studio.email}">${studio.email}</a> · <a href="tel:${studio.phone.replace(/\s/g, '')}">${studio.phone}</a></p>
     <div class="actions"><button type="button" class="btn btn--primary" data-open-contact>Book a consultation</button></div>
@@ -186,7 +197,6 @@ const track = document.querySelector('.gallery__track')
 const slides = [...track.children]
 const dots = [...document.querySelectorAll('.dot')]
 const toggle = document.querySelector('.gallery__toggle')
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 let index = 0
 let playing = !reduceMotion
 let timer
@@ -217,4 +227,62 @@ const io = new IntersectionObserver(
   (entries) => entries.forEach((en) => en.isIntersecting && (en.target.classList.add('is-visible'), io.unobserve(en.target))),
   { threshold: 0.15 },
 )
-document.querySelectorAll('.hero, .tile, .process li').forEach((el) => io.observe(el))
+document.querySelectorAll('.hero, .tile, .process, .process li, .section-head').forEach((el) => io.observe(el))
+
+// Illustrations assemble piece by piece when revealed: index each SVG child for staggered delays
+document.querySelectorAll('.hero .art, .tile .art').forEach((svg) =>
+  [...svg.children].forEach((el, i) => el.style.setProperty('--i', i)),
+)
+
+// Typewriter in the banner prompt
+const typed = document.querySelector('.typed')
+if (!reduceMotion) {
+  let word = 0
+  let chars = banner.typed[0].length
+  let deleting = true
+  const type = () => {
+    const text = banner.typed[word]
+    chars += deleting ? -1 : 1
+    typed.textContent = text.slice(0, chars)
+    let delay = deleting ? 45 : 110
+    if (!deleting && chars === text.length) { deleting = true; delay = 1800 }
+    else if (deleting && chars === 0) { deleting = false; word = (word + 1) % banner.typed.length; delay = 350 }
+    setTimeout(type, delay)
+  }
+  setTimeout(type, 2600)
+}
+
+// Scroll progress + parallax: each [data-speed] element shifts by speed × distance scrolled
+const progressBar = document.querySelector('.progress')
+const layers = [...document.querySelectorAll('[data-speed]')]
+let ticking = false
+const onScroll = () => {
+  ticking = false
+  const vh = window.innerHeight
+  const max = document.documentElement.scrollHeight - vh
+  progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
+  if (reduceMotion) return
+  layers.forEach((el) => {
+    const r = el.parentElement.getBoundingClientRect()
+    if (r.bottom < -vh || r.top > 2 * vh) return
+    // Banner layers start at rest and move with scroll; others move relative to the viewport centre
+    const distance = el.parentElement.classList.contains('banner') ? -window.scrollY : r.top + r.height / 2 - vh / 2
+    const shift = distance * el.dataset.speed
+    el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`
+  })
+}
+const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }
+window.addEventListener('scroll', requestTick, { passive: true })
+window.addEventListener('resize', requestTick)
+onScroll()
+
+// Banner layers also follow the pointer slightly
+const bannerEl = document.querySelector('.banner')
+if (!reduceMotion) {
+  bannerEl.addEventListener('pointermove', (e) => {
+    const r = bannerEl.getBoundingClientRect()
+    bannerEl.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+    bannerEl.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
+  })
+  bannerEl.addEventListener('pointerleave', () => { bannerEl.style.setProperty('--mx', 0); bannerEl.style.setProperty('--my', 0) })
+}
