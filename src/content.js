@@ -7,6 +7,7 @@ export const defaultLang = 'he'
 
 // Contact details shared by both languages, also used in the legal documents.
 // PLACEHOLDERS — replace with the real ones before the site goes live.
+// The phone number is also used for the WhatsApp link, so it should be a mobile number.
 const contact = {
   email: 'hello@ateliernoa.studio',
   phone: '+972 3 555 0142',
@@ -27,7 +28,7 @@ const slideArt = [
 ]
 const withArt = (slides) => slides.map((s, i) => ({ ...s, ...slideArt[i] }))
 
-const navHrefs = ['#architecture', '#interiors', '#services', '#projects', '#process', '#studio']
+const navHrefs = ['#architecture', '#interiors', '#services', '#projects', '#about', '#process', '#studio']
 const withHrefs = (labels) => labels.map((label, i) => ({ label, href: navHrefs[i] }))
 
 // Legal documents are shown in a dialog; links refer to them by key as { label, doc }.
@@ -59,9 +60,13 @@ const he = {
     show: (name) => `הצגת ${name}`,
     pause: 'עצירת הגלילה האוטומטית',
     play: 'הפעלת הגלילה האוטומטית',
+    prev: 'הפרויקט הקודם',
+    next: 'הפרויקט הבא',
     processTitle: 'איך אני עובד',
     studioTitle: ['כל בית טוב', 'מתחיל בשיחה.'],
+    studioLead: 'אפשר לקבוע פגישה דרך הטופס, או לפנות אליי ישירות:',
     studioCta: 'לתיאום פגישה',
+    methods: { phone: 'טלפון', whatsapp: 'וואטסאפ', whatsappValue: 'שליחת הודעה', email: 'אימייל', address: 'המשרד' },
     footerMore: (addr, phone) => `דרכים נוספות ליצירת קשר: ביקור במשרד, ${addr}, או שיחת טלפון ל־${phone}.`,
     rights: 'כל הזכויות שמורות.',
     legal: [
@@ -92,6 +97,7 @@ const he = {
     required: 'שדות המסומנים בכוכבית (*) הם שדות חובה.',
     name: 'שם',
     email: 'אימייל',
+    phone: 'טלפון (לא חובה)',
     type: 'סוג הפרויקט',
     types: ['אדריכלות — בנייה חדשה', 'שיפוץ', 'עיצוב פנים', 'חלל מסחרי', 'עוד לא בטוח/ה'],
     message: 'הודעה',
@@ -102,7 +108,7 @@ const he = {
     subject: (type) => `פנייה מהאתר: ${type}`,
     done: (email, phone) => `תוכנת הדואר אמורה להיפתח עכשיו עם ההודעה. כדי להשלים, יש לשלוח אותה משם. אם היא לא נפתחה, אפשר לכתוב ישירות ל־${email} או להתקשר ל־${phone}.`,
   },
-  nav: withHrefs(['אדריכלות', 'עיצוב פנים', 'שירותים', 'פרויקטים', 'תהליך', 'צור קשר']),
+  nav: withHrefs(['אדריכלות', 'עיצוב פנים', 'שירותים', 'פרויקטים', 'אודות', 'תהליך', 'צור קשר']),
   banner: {
     eyebrow: 'אדריכל ומעצב פנים',
     title: ['אדריכלות ועיצוב פנים', 'שמתחילים בקו של עיפרון.'],
@@ -114,9 +120,11 @@ const he = {
   kickers: {
     architecture: '01 · אדריכלות',
     interiors: '02 · עיצוב פנים',
-    projects: '03 · עבודות נבחרות',
-    process: '04 · תהליך',
-    studio: '05 · צור קשר',
+    services: '03 · שירותים',
+    projects: '04 · עבודות נבחרות',
+    about: '05 · אודות',
+    process: '06 · תהליך',
+    studio: '07 · צור קשר',
   },
   heroes: [
     {
@@ -124,61 +132,54 @@ const he = {
       title: 'אדריכלות',
       text: 'בתים שמתוכננים סביב אורח החיים של מי שגר בהם.',
       art: 'house',
-      primary: { label: 'למידע נוסף', href: '#services' },
-      secondary: { label: 'לפרויקטים', href: '#projects' },
+      primary: { label: 'לפרויקטים', href: '#projects' },
     },
     {
       id: 'interiors',
       title: 'עיצוב פנים',
       text: 'חדרים שקטים. חומרים כנים. אור שנשאר.',
       art: 'living',
-      primary: { label: 'למידע נוסף', href: '#services' },
-      secondary: { label: 'לתיאום פגישה', action: 'contact' },
+      primary: { label: 'לתיאום פגישה', action: 'contact' },
       tone: 'warm',
     },
   ],
+  services: {
+    heading: 'שירותים',
+    intro: 'מתכנון בית שלם ועד ייעוץ נקודתי, כל שירות מותאם לפרויקט ולאנשים שמאחוריו.',
+    cta: { text: 'קשה לבחור? בפגישה הראשונה נגדיר יחד מה הפרויקט צריך.', label: 'לתיאום פגישה' },
+  },
   tiles: [
     {
       title: 'שיפוץ',
       text: ['חיים חדשים', 'לבניין אהוב.'],
       art: 'blueprint',
       tone: 'clay',
-      primary: { label: 'לפרויקטים', href: '#projects' },
     },
     {
       title: 'מסחרי',
       text: ['משרדים, חנויות ומסעדות', 'שנשארים בזיכרון.'],
       art: 'tower',
       tone: 'dark',
-      primary: { label: 'למידע נוסף', href: '#projects' },
-      secondary: { label: 'פנייה', action: 'contact' },
     },
     {
       title: 'ריהוט וסטיילינג',
       text: ['פריטים בהתאמה אישית,', 'שנבחרים ונבנים לכל חדר.'],
       art: 'chair',
-      primary: { label: 'למידע נוסף', href: '#process' },
-      secondary: { label: 'פנייה', action: 'contact' },
     },
     {
       title: 'הדמיות תלת־ממד',
       text: ['סיור בבית החדש', 'עוד לפני שהונחה הלבנה הראשונה.'],
       art: 'cube',
-      primary: { label: 'למידע נוסף', href: '#process' },
-      secondary: { label: 'פנייה', action: 'contact' },
     },
     {
       title: 'תכנון בר־קיימא',
       text: ['קירור פסיבי, אור טבעי', 'וחומרים שמזדקנים יפה.'],
       art: 'leaf',
-      primary: { label: 'למידע נוסף', href: '#process' },
     },
     {
       title: 'ייעוץ',
       text: ['פגישה אחת', 'יכולה לשנות את כל התוכנית.'],
       art: 'sketch',
-      primary: { label: 'למידע נוסף', href: '#process' },
-      secondary: { label: 'לתיאום פגישה', action: 'contact' },
     },
   ],
   projects: {
@@ -191,12 +192,18 @@ const he = {
       { name: 'בית הדיונה', place: 'קיסריה · בית פרטי' },
     ]),
   },
-  // A card is a link ({ href }) or opens the contact dialog ({ action: 'contact' }).
-  cards: [
-    { id: 'process', label: 'תהליך', title: 'ארבעה שלבים, חזון אחד', text: 'הקשבה · סקיצה · פיתוח · ביצוע', cta: 'איך אני עובד', href: '#process' },
-    { id: 'studio', label: 'ליווי אישי', title: 'מהסקיצה ועד הביצוע', text: 'אני מלווה כל פרויקט באופן אישי, מהרעיון הראשון ועד סוף העבודה באתר.', cta: 'לתיאום פגישה', action: 'contact' },
-    { id: 'press', label: 'שירותים', title: 'אדריכלות, פנים ושיפוץ', text: 'תכנון מלא או ייעוץ ממוקד, לפי מה שהפרויקט צריך.', cta: 'לכל השירותים', href: '#services' },
-  ],
+  about: {
+    heading: 'אדריכלות שמתחילה באנשים',
+    paragraphs: [
+      'אני מאמין שבית טוב נבנה סביב מי שגר בו: סביב אור הבוקר, הדרך הביתה והמקום שבו כולם נפגשים בערב.',
+      'כל פרויקט מתחיל אצלי בהקשבה ובסקיצת יד, וממשיך בתכנון מדויק עד הפרט האחרון. אני עובד באופן אישי עם כל לקוח, כך שמי שמתכנן הוא גם מי שמלווה את העבודה באתר.',
+    ],
+    principles: [
+      { title: 'אור', text: 'אור טבעי הוא חומר הבנייה הראשון שאני מתכנן איתו.' },
+      { title: 'פרופורציה', text: 'מידות נכונות הופכות חדר לנעים, עוד לפני הריהוט.' },
+      { title: 'חומר', text: 'חומרים כנים שמזדקנים יפה ודורשים מעט תחזוקה.' },
+    ],
+  },
   process: [
     { step: '1', title: 'הקשבה', text: 'אני מגיע לשטח, מודד ולומד איך המרחב משמש ביום־יום.' },
     { step: '2', title: 'סקיצה', text: 'סקיצות יד ולוחות השראה קובעים את הכיוון לפני כל פרט.' },
@@ -209,7 +216,7 @@ const he = {
   // Footer links point at real destinations only: a section ({ href }) or a legal document ({ doc }).
   footer: [
     { title: 'שירותים', links: [{ label: 'אדריכלות', href: '#architecture' }, { label: 'עיצוב פנים', href: '#interiors' }, { label: 'כל השירותים', href: '#services' }] },
-    { title: 'באתר', links: [{ label: 'פרויקטים', href: '#projects' }, { label: 'תהליך העבודה', href: '#process' }, { label: 'צור קשר', href: '#studio' }] },
+    { title: 'באתר', links: [{ label: 'פרויקטים', href: '#projects' }, { label: 'אודות', href: '#about' }, { label: 'תהליך העבודה', href: '#process' }, { label: 'צור קשר', href: '#studio' }] },
     { title: 'מידע', links: [{ label: 'הצהרת נגישות', doc: 'accessibility' }, { label: 'מדיניות פרטיות', doc: 'privacy' }] },
   ],
   docs: {
@@ -232,7 +239,8 @@ const he = {
             'התאמה לכל גודל מסך ותמיכה בהגדלת טקסט עד 200% בלי לאבד תוכן.',
             'תפריט "התאמות נגישות" (הכפתור בפינת המסך) מאפשר להפעיל ניגודיות גבוהה, להגדיל את הטקסט בשתי דרגות, להדגיש קישורים, לעצור את כל האנימציות ולעבור לגופן קריא יותר. ההגדרות נשמרות בדפדפן.',
             'האתר מותאם גם לערכות הניגודיות של Windows (מצב ניגודיות גבוהה).',
-            'כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה. את גלגלת הפרויקטים אפשר לעצור בכפתור ייעודי, והיא נעצרת גם כשמצביעים עליה או מנווטים אליה במקלדת.',
+            'כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה. את גלגלת הפרויקטים אפשר לעצור בכפתור ייעודי, והיא נעצרת גם כשמצביעים עליה או מנווטים אליה במקלדת. בין הפרויקטים אפשר לעבור בכפתורי "הקודם" ו"הבא" או בהחלקה.',
+            'הקישור לאזור שבו נמצאים כרגע מסומן בתפריט הראשי, גם לקוראי מסך.',
             'טופס יצירת קשר עם תווית לכל שדה, סימון שדות חובה והודעות שמוקראות לקוראי מסך.',
             'האיורים באתר הם קישוטיים ומוסתרים מקוראי מסך. כל המידע מופיע גם בטקסט.',
             'האתר זמין בעברית ובאנגלית, ושפת העמוד מוגדרת כך שקוראי מסך יקריאו אותו נכון.',
@@ -279,6 +287,7 @@ const he = {
           paragraphs: [
             'טופס יצירת הקשר אינו שולח מידע דרך האתר. הוא פותח את תוכנת הדואר שלך עם הודעה מוכנה, וההודעה נשלחת ממנה.',
             'הפרטים שנמסרים לי בדואר, בטלפון או בפגישה, כמו שם, פרטי קשר ופרטים על הפרויקט, משמשים רק כדי לענות לפנייה, לתאם פגישה ולתת את השירות המבוקש. אין חובה חוקית למסור אותם, אבל בלעדיהם לא אוכל לחזור אליך.',
+            'אם בחרת לפנות בוואטסאפ, ההודעה עוברת דרך שירות WhatsApp של חברת Meta, בכפוף למדיניות הפרטיות שלה.',
             'המידע אינו נמכר ואינו מועבר לאחרים, אלא אם הדבר נדרש לצורך הפרויקט ובהסכמתך (למשל לקבלן או ליועץ), או על פי דין. הוא נשמר כל עוד הוא נחוץ לטיפול בפנייה ובפרויקט, או כנדרש על פי דין.',
           ],
         },
@@ -320,9 +329,13 @@ const en = {
     show: (name) => `Show ${name}`,
     pause: 'Stop automatic scrolling',
     play: 'Start automatic scrolling',
+    prev: 'Previous project',
+    next: 'Next project',
     processTitle: 'How I work',
     studioTitle: ['Every good house', 'starts with a conversation.'],
+    studioLead: 'Book a meeting through the form, or get in touch directly:',
     studioCta: 'Book a meeting',
+    methods: { phone: 'Phone', whatsapp: 'WhatsApp', whatsappValue: 'Send a message', email: 'Email', address: 'Office' },
     footerMore: (addr, phone) => `More ways to reach me: visit the office at ${addr} or call ${phone}.`,
     rights: 'All rights reserved.',
     legal: [
@@ -352,6 +365,7 @@ const en = {
     required: 'Fields marked with an asterisk (*) are required.',
     name: 'Name',
     email: 'Email',
+    phone: 'Phone (optional)',
     type: 'Project type',
     types: ['Architecture — new build', 'Renovation', 'Interior design', 'Commercial space', 'Not sure yet'],
     message: 'Message',
@@ -362,7 +376,7 @@ const en = {
     subject: (type) => `Website enquiry: ${type}`,
     done: (email, phone) => `Your email app should now open with the message. To finish, send it from there. If it didn't open, write to ${email} or call ${phone}.`,
   },
-  nav: withHrefs(['Architecture', 'Interiors', 'Services', 'Projects', 'Process', 'Contact']),
+  nav: withHrefs(['Architecture', 'Interiors', 'Services', 'Projects', 'About', 'Process', 'Contact']),
   banner: {
     eyebrow: 'Architect & Interior Designer',
     title: ['Architecture and interiors', 'that begin with a pencil line.'],
@@ -373,9 +387,11 @@ const en = {
   kickers: {
     architecture: '01 · Architecture',
     interiors: '02 · Interiors',
-    projects: '03 · Selected work',
-    process: '04 · Process',
-    studio: '05 · Contact',
+    services: '03 · Services',
+    projects: '04 · Selected work',
+    about: '05 · About',
+    process: '06 · Process',
+    studio: '07 · Contact',
   },
   heroes: [
     {
@@ -383,61 +399,54 @@ const en = {
       title: 'Architecture',
       text: 'Homes shaped around the way you live.',
       art: 'house',
-      primary: { label: 'Learn more', href: '#services' },
-      secondary: { label: 'View projects', href: '#projects' },
+      primary: { label: 'View projects', href: '#projects' },
     },
     {
       id: 'interiors',
       title: 'Interior Design',
       text: 'Calm rooms. Honest materials. Lasting light.',
       art: 'living',
-      primary: { label: 'Learn more', href: '#services' },
-      secondary: { label: 'Book a meeting', action: 'contact' },
+      primary: { label: 'Book a meeting', action: 'contact' },
       tone: 'warm',
     },
   ],
+  services: {
+    heading: 'Services',
+    intro: 'From designing a whole house to focused advice, every service is shaped around the project and the people behind it.',
+    cta: { text: 'Not sure where to start? In our first meeting we will work out together what the project needs.', label: 'Book a meeting' },
+  },
   tiles: [
     {
       title: 'Renovation',
       text: ['Give a beloved building', 'a second life.'],
       art: 'blueprint',
       tone: 'clay',
-      primary: { label: 'View projects', href: '#projects' },
     },
     {
       title: 'Commercial',
       text: ['Offices, boutiques and restaurants', 'that people remember.'],
       art: 'tower',
       tone: 'dark',
-      primary: { label: 'Learn more', href: '#projects' },
-      secondary: { label: 'Enquire', action: 'contact' },
     },
     {
       title: 'Furniture & Styling',
       text: ['Bespoke pieces, sourced and', 'made for your rooms.'],
       art: 'chair',
-      primary: { label: 'Learn more', href: '#process' },
-      secondary: { label: 'Enquire', action: 'contact' },
     },
     {
       title: '3D Visualisation',
       text: ['Walk through your home', 'before the first brick is laid.'],
       art: 'cube',
-      primary: { label: 'Learn more', href: '#process' },
-      secondary: { label: 'Enquire', action: 'contact' },
     },
     {
       title: 'Sustainable Design',
       text: ['Passive cooling, natural light,', 'and materials that age well.'],
       art: 'leaf',
-      primary: { label: 'Learn more', href: '#process' },
     },
     {
       title: 'Consultation',
       text: ['One meeting can', 'change the whole brief.'],
       art: 'sketch',
-      primary: { label: 'Learn more', href: '#process' },
-      secondary: { label: 'Book a meeting', action: 'contact' },
     },
   ],
   projects: {
@@ -450,11 +459,18 @@ const en = {
       { name: 'Dune House', place: 'Caesarea · Private residence' },
     ]),
   },
-  cards: [
-    { id: 'process', label: 'Process', title: 'Four steps, one vision', text: 'Listen · Sketch · Develop · Build', cta: 'How I work', href: '#process' },
-    { id: 'studio', label: 'Personal service', title: 'From sketch to site', text: 'I see every project through personally, from the first idea to the end of the work on site.', cta: 'Book a meeting', action: 'contact' },
-    { id: 'press', label: 'Services', title: 'Architecture, interiors, renovation', text: 'Full design or focused advice, whatever the project needs.', cta: 'All services', href: '#services' },
-  ],
+  about: {
+    heading: 'Architecture that starts with people',
+    paragraphs: [
+      'I believe a good home is built around the people who live in it: the morning light, the way home, the place where everyone meets in the evening.',
+      'Every project starts with listening and a hand sketch, and continues with precise design down to the last detail. I work personally with every client, so the person who designs your home is the one who sees it through on site.',
+    ],
+    principles: [
+      { title: 'Light', text: 'Daylight is the first building material I design with.' },
+      { title: 'Proportion', text: 'The right dimensions make a room feel good, long before the furniture.' },
+      { title: 'Material', text: 'Honest materials that age well and need little upkeep.' },
+    ],
+  },
   process: [
     { step: '1', title: 'Listen', text: 'I visit, measure and learn how the space is used day to day.' },
     { step: '2', title: 'Sketch', text: 'Hand sketches and mood boards set the direction before any detail.' },
@@ -466,7 +482,7 @@ const en = {
   ],
   footer: [
     { title: 'Services', links: [{ label: 'Architecture', href: '#architecture' }, { label: 'Interior design', href: '#interiors' }, { label: 'All services', href: '#services' }] },
-    { title: 'On this site', links: [{ label: 'Projects', href: '#projects' }, { label: 'How I work', href: '#process' }, { label: 'Contact', href: '#studio' }] },
+    { title: 'On this site', links: [{ label: 'Projects', href: '#projects' }, { label: 'About', href: '#about' }, { label: 'How I work', href: '#process' }, { label: 'Contact', href: '#studio' }] },
     { title: 'Information', links: [{ label: 'Accessibility statement', doc: 'accessibility' }, { label: 'Privacy policy', doc: 'privacy' }] },
   ],
   docs: {
@@ -489,7 +505,8 @@ const en = {
             'A layout that adapts to any screen size and supports text enlargement up to 200% without loss of content.',
             'The "Accessibility options" menu (the button in the corner of the screen) turns on high contrast, enlarges text in two steps, underlines links, stops all animations and switches to a more readable font. Your settings are saved in your browser.',
             'The site also works with Windows contrast themes (high contrast mode).',
-            'The operating system\'s "reduce motion" setting is respected. The projects carousel can be stopped with a dedicated button, and it also pauses when pointed at or reached with the keyboard.',
+            'The operating system\'s "reduce motion" setting is respected. The projects carousel can be stopped with a dedicated button, and it also pauses when pointed at or reached with the keyboard. You can move between projects with the "Previous" and "Next" buttons or by swiping.',
+            'The main menu marks the section you are currently in, for screen readers too.',
             'A contact form with a label for every field, marked required fields and messages that screen readers announce.',
             'The illustrations are decorative and hidden from screen readers. All information is also given as text.',
             'The site is available in Hebrew and English, and the page language is set so screen readers pronounce it correctly.',
@@ -536,6 +553,7 @@ const en = {
           paragraphs: [
             'The contact form does not send anything through the website. It opens your email app with a ready-made message, and the message is sent from there.',
             'Details you give me by email, phone or in a meeting, such as your name, contact details and information about the project, are used only to reply, arrange a meeting and provide the service you asked for. You are under no legal obligation to provide them, but without them I cannot get back to you.',
+            'If you choose to contact me on WhatsApp, the message goes through Meta\'s WhatsApp service and is subject to its privacy policy.',
             'This information is not sold or passed to anyone else, except where the project requires it and you agree (for example, to a contractor or consultant), or where the law requires it. It is kept only as long as needed for your enquiry and project, or as the law requires.',
           ],
         },

@@ -176,6 +176,23 @@ const art = {
     </g>
   `),
 
+  // About: drafting tools on the desk (set square, compass, scale ruler, pencil) over a sketch
+  tools: () => svg('0 0 480 360', `
+    <g transform="rotate(-3 240 180)">
+      <rect x="60" y="40" width="360" height="270" fill="#fffdf8" stroke="#d9d0c2" stroke-width="1.5"/>
+      ${pencil(`${box(100, 120, 170, 120, 3)} ${ln(100, 180, 270, 180, 0)} ${ln(185, 120, 185, 240, 0)} M185 180 a40 40 0 0 1 40 -40`, 1.1, 'stroke-opacity=".55"')}
+      ${pencil(`${ln(100, 262, 270, 262, 0)} M100 256 v12 M270 256 v12`, 0.9, `stroke="${SEPIA}"`)}
+    </g>
+    ${wash('<path d="M290 70 L410 250 L290 250 Z"/>', WASH.sky, 0.35)}
+    ${pencil('M290 70 L410 250 L290 250 Z M308 130 L370 230 L308 230 Z', 1.5)}
+    ${wash('<rect x="70" y="282" width="300" height="22" transform="rotate(-8 220 293)"/>', WASH.sand, 0.6)}
+    ${pencil(`M70 282 h300 v22 h-300z ${[...Array(15)].map((_, i) => `M${85 + i * 20} 282 v${i % 5 ? 6 : 11}`).join(' ')}`, 1.2, 'transform="rotate(-8 220 293)"')}
+    ${pencil('M190 60 L150 200 M190 60 L232 196 M184 52 h12 v12 h-12z M150 200 l-3 10 M232 196 l3 9 M190 64 v-16', 1.4)}
+    <circle cx="190" cy="58" r="4" fill="currentColor"/>
+    ${wash('<rect x="330" y="96" width="120" height="12" transform="rotate(62 390 102)"/>', '#e0b46c', 0.7)}
+    ${pencil('M322 96 h128 l18 6 l-18 6 h-128z M334 96 v12', 1.3, 'transform="rotate(62 390 102)"')}
+  `),
+
   // Project slides
   villa: () => svg('0 0 800 420', `
     ${wash('<rect x="144" y="174" width="512" height="152"/><rect x="264" y="104" width="332" height="62"/>', WASH.sand, 0.45)}

@@ -59,6 +59,16 @@ const emailLink = (email) => `<a href="mailto:${email}" dir="ltr">${email}</a>`
 
 const required = '<span class="req" aria-hidden="true">*</span>'
 
+// Line icons for the contact options (decorative: each option also has a text label)
+const icon = (d) => `<svg class="method__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+const icons = {
+  phone: icon('M5 3.5h3.5l1.5 4-2 1.5a11 11 0 0 0 7 7l1.5-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z'),
+  whatsapp: icon('M4 20l1.3-4A8.5 8.5 0 1 1 8 18.8L4 20zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1a5 5 0 0 1-2.4-2.4l1-1-1-2L9 8.5z'),
+  email: icon('M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7'),
+  address: icon('M12 21s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21zM12 12.2a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z'),
+}
+const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+
 const docHtml = (doc) => `
   <h2 id="doc-title">${doc.title}</h2>
   ${doc.sections.map((s) => `
@@ -140,15 +150,26 @@ ${a11yPanel(c.a11y)}
     <div class="hero__art" data-speed="0.06">${illustration(h.art)}</div>
   </section>`).join('')}
 
-  <section class="grid" id="services" aria-labelledby="services-title">
-    <h2 class="visually-hidden" id="services-title">${ui.services}</h2>
-    ${c.tiles.map((t) => `
-    <article class="tile ${t.tone ? `tone-${t.tone}` : ''}">
-      <h3>${t.title}</h3>
-      <p>${lines(t.text)}</p>
-      ${buttons(t.primary, t.secondary)}
-      <div class="tile__art">${illustration(t.art)}</div>
-    </article>`).join('')}
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="section-head">
+      ${kicker('services')}
+      <h2 class="section-title" id="services-title">${c.services.heading}</h2>
+      <p class="section-intro">${c.services.intro}</p>
+    </div>
+    <div class="grid">
+      ${c.tiles.map((t) => `
+      <article class="tile ${t.tone ? `tone-${t.tone}` : ''}">
+        <div class="tile__art">${illustration(t.art)}</div>
+        <div class="tile__body">
+          <h3>${t.title}</h3>
+          <p>${lines(t.text)}</p>
+        </div>
+      </article>`).join('')}
+    </div>
+    <div class="services__cta">
+      <p>${c.services.cta.text}</p>
+      <button type="button" class="btn btn--primary" data-open-contact>${c.services.cta.label}</button>
+    </div>
   </section>
 
   <section class="gallery" id="projects" aria-labelledby="projects-title">
@@ -164,25 +185,30 @@ ${a11yPanel(c.a11y)}
         </div>
       </div>
       <div class="gallery__controls">
+        <button type="button" class="gallery__arrow gallery__arrow--prev" aria-label="${ui.prev}">${arrow}</button>
         <div class="dots">
           ${projects.slides.map((s, i) => `<button type="button" class="dot" aria-label="${ui.show(s.name)}" data-index="${i}"></button>`).join('')}
         </div>
+        <button type="button" class="gallery__arrow gallery__arrow--next" aria-label="${ui.next}">${arrow}</button>
         <button type="button" class="gallery__toggle" aria-label="${ui.pause}"><span aria-hidden="true">❚❚</span></button>
       </div>
     </div>
 
-    <div class="cards">
-      ${c.cards.map((card) => {
-        const body = `
-        <span class="card__label">${card.label}</span>
-        <strong>${card.title}</strong>
-        <span class="card__text">${card.text}</span>
-        <span class="card__cta">${card.cta}</span>`
-        return card.action === 'contact'
-          ? `<button type="button" class="card card--${card.id}" data-open-contact>${body}</button>`
-          : `<a class="card card--${card.id}" href="${card.href}">${body}</a>`
-      }).join('')}
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about__inner">
+      <div class="about__text">
+        ${kicker('about')}
+        <h2 id="about-title">${c.about.heading}</h2>
+        ${c.about.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+        <p class="about__sign"><span class="about__name">${studio.name}</span><span>${studio.tagline}</span></p>
+      </div>
+      <div class="about__art">${illustration('tools')}</div>
     </div>
+    <ul class="about__principles">
+      ${c.about.principles.map((pr) => `<li><h3>${pr.title}</h3><p>${pr.text}</p></li>`).join('')}
+    </ul>
   </section>
 
   <section class="process" id="process">
@@ -195,8 +221,14 @@ ${a11yPanel(c.a11y)}
   <section class="studio" id="studio">
     ${kicker('studio')}
     <h2>${ui.studioTitle.join('<br>')}</h2>
-    <p>${studio.address} · ${emailLink(studio.email)} · ${phoneLink(studio.phone)}</p>
+    <p class="studio__lead">${ui.studioLead}</p>
     <div class="actions"><button type="button" class="btn btn--primary" data-open-contact>${ui.studioCta}</button></div>
+    <ul class="methods">
+      <li><a class="method" href="tel:${studio.phone.replace(/\s/g, '')}">${icons.phone}<span class="method__label">${ui.methods.phone}</span><span class="method__value" dir="ltr">${studio.phone}</span></a></li>
+      <li><a class="method" href="https://wa.me/${studio.phone.replace(/\D/g, '')}">${icons.whatsapp}<span class="method__label">${ui.methods.whatsapp}</span><span class="method__value">${ui.methods.whatsappValue}</span></a></li>
+      <li><a class="method" href="mailto:${studio.email}">${icons.email}<span class="method__label">${ui.methods.email}</span><span class="method__value" dir="ltr">${studio.email}</span></a></li>
+      <li><a class="method" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(studio.address)}">${icons.address}<span class="method__label">${ui.methods.address}</span><span class="method__value">${studio.address}</span></a></li>
+    </ul>
   </section>
 </main>
 
@@ -228,6 +260,7 @@ ${a11yPanel(c.a11y)}
     <p class="contact__note">${form.required}</p>
     <label><span>${form.name} ${required}</span><input name="name" required autocomplete="name"></label>
     <label><span>${form.email} ${required}</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+    <label>${form.phone}<input name="phone" type="tel" autocomplete="tel" dir="ltr"></label>
     <label>${form.type}
       <select name="type">${form.types.map((t) => `<option>${t}</option>`).join('')}</select>
     </label>
@@ -295,7 +328,7 @@ const mount = (c) => {
     e.preventDefault()
     const data = new FormData(form)
     const f = c.form
-    const body = [`${f.name}: ${data.get('name')}`, `${f.email}: ${data.get('email')}`, `${f.type}: ${data.get('type')}`, '', data.get('message')].join('\n')
+    const body = [`${f.name}: ${data.get('name')}`, `${f.email}: ${data.get('email')}`, ...(data.get('phone') ? [`${f.phone.replace(/\s*\(.*\)/, '')}: ${data.get('phone')}`] : []), `${f.type}: ${data.get('type')}`, '', data.get('message')].join('\n')
     window.location.href = `mailto:${c.studio.email}?subject=${encodeURIComponent(f.subject(data.get('type')))}&body=${encodeURIComponent(body)}`
     status.innerHTML = f.done(emailLink(c.studio.email), phoneLink(c.studio.phone))
   })
@@ -358,6 +391,23 @@ const mount = (c) => {
   dots.forEach((d) => on(d, 'click', () => { show(+d.dataset.index); schedule() }))
   slides.forEach((s, n) => on(s, 'click', () => { show(n); schedule() }))
   on(toggle, 'click', () => { playing = !playing; schedule() })
+  on(document.querySelector('.gallery__arrow--prev'), 'click', () => { show(index - 1); schedule() })
+  on(document.querySelector('.gallery__arrow--next'), 'click', () => { show(index + 1); schedule() })
+  // Swipe on touch screens: in Hebrew the next project sits to the left, so swiping right moves forward
+  let touchX = null
+  let touchY = null
+  const viewport = track.parentElement
+  on(viewport, 'touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY }, { passive: true })
+  on(viewport, 'touchend', (e) => {
+    if (touchX === null) return
+    const dx = e.changedTouches[0].clientX - touchX
+    const dy = e.changedTouches[0].clientY - touchY
+    touchX = null
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return
+    const forward = document.documentElement.dir === 'rtl' ? dx > 0 : dx < 0
+    show(index + (forward ? 1 : -1))
+    schedule()
+  })
   on(carousel, 'pointerenter', () => { hovered = true; schedule() })
   on(carousel, 'pointerleave', () => { hovered = false; schedule() })
   on(carousel, 'focusin', () => { focused = true; schedule() })
@@ -371,14 +421,26 @@ const mount = (c) => {
     (entries) => entries.forEach((en) => en.isIntersecting && (en.target.classList.add('is-visible'), io.unobserve(en.target))),
     { threshold: 0.15 },
   )
-  document.querySelectorAll('.hero, .tile, .process, .process li, .section-head').forEach((el) => io.observe(el))
+  document.querySelectorAll('.hero, .tile, .process, .process li, .section-head, .about__inner, .about__principles li').forEach((el) => io.observe(el))
   // Keyboard users may tab into content before it has scrolled into view
-  on(document, 'focusin', (e) => e.target.closest?.('.hero, .tile, .process li')?.classList.add('is-visible'))
+  on(document, 'focusin', (e) => e.target.closest?.('.hero, .tile, .process li, .about__inner')?.classList.add('is-visible'))
 
   // Illustrations assemble piece by piece when revealed: index each SVG child for staggered delays
-  document.querySelectorAll('.hero .art, .tile .art').forEach((svg) =>
+  document.querySelectorAll('.hero .art, .tile .art, .about .art').forEach((svg) =>
     [...svg.children].forEach((el, i) => el.style.setProperty('--i', i)),
   )
+
+  // Current section: the matching menu link gets aria-current="location"
+  const navLinks = [...document.querySelectorAll('.globalnav__links a')]
+  const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return
+    navLinks.forEach((a) => (a.getAttribute('href') === `#${en.target.id}` ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')))
+  }), { rootMargin: '-45% 0px -50% 0px' })
+  navLinks.forEach((a) => { const target = document.querySelector(a.getAttribute('href')); if (target) spy.observe(target) })
+  // Above the first section nothing is current
+  const banner = document.querySelector('.banner')
+  const bannerSpy = new IntersectionObserver(([en]) => { if (en.isIntersecting) navLinks.forEach((a) => a.removeAttribute('aria-current')) }, { rootMargin: '-45% 0px -50% 0px' })
+  bannerSpy.observe(banner)
 
   // Scroll progress + parallax: each [data-speed] element shifts by speed × distance scrolled
   const progressBar = document.querySelector('.progress')
@@ -390,6 +452,7 @@ const mount = (c) => {
     const vh = window.innerHeight
     const max = document.documentElement.scrollHeight - vh
     progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
+    header.classList.toggle('is-scrolled', window.scrollY > 8)
     if (motionOff()) { layers.forEach((el) => { el.style.transform = '' }); return }
     layers.forEach((el) => {
       const r = el.parentElement.getBoundingClientRect()
@@ -438,6 +501,8 @@ const mount = (c) => {
     clearInterval(timer)
     cancelAnimationFrame(frame)
     io.disconnect()
+    spy.disconnect()
+    bannerSpy.disconnect()
   }
 }
 
