@@ -9,16 +9,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run build`: production build into `dist/`
 - `npm run preview`: serve the production build locally
 
-There is no test runner, linter, formatter or TypeScript setup. Vite is the only dependency.
+There is no test runner, linter, formatter or TypeScript setup. Vite is the only dev dependency; the fonts are self-hosted from `@fontsource/heebo` and `@fontsource/frank-ruhl-libre` (imported in `main.js`), so the site makes no third-party requests. Don't add Google Fonts, analytics or other external services without updating the privacy policy.
 
 ## Architecture
 
 This is a single-page marketing site for the architect and interior designer Avraham Bilbil, written in vanilla JS with no framework. It is bilingual: Hebrew (RTL) by default, with a nav button that switches to English.
 The page is built from three files:
 
-- **`src/content.js`** holds all copy and data. `content.he` and `content.en` have the same shape (meta, studio, UI strings, form, nav, banner, kickers, heroes, tiles, project slides, cards, process steps, footnotes, footer); `defaultLang` is `'he'`. Change text here, not in markup, and change it in both languages. Voice: Avraham speaks in the first person singular ("I", never "we"); in Hebrew, address the visitor with neutral phrasing (infinitives such as `לתיאום פגישה`) rather than plural imperatives. Keep copy free of seasons, dates and "free" offers. Shared values (contact details, slide art and palettes, nav hrefs) are defined once at the top.
+- **`src/content.js`** holds all copy and data. `content.he` and `content.en` have the same shape (meta, studio, UI strings, form, nav, banner, kickers, heroes, tiles, project slides, cards, process steps, footnotes, footer, legal `docs`); `defaultLang` is `'he'`. Change text here, not in markup, and change it in both languages. Voice: Avraham speaks in the first person singular ("I", never "we"); in Hebrew, address the visitor with neutral phrasing (infinitives such as `לתיאום פגישה`) rather than plural imperatives. Keep copy free of seasons, dates and "free" offers, and make no claims that aren't true (numbers, awards, press, energy savings): false advertising is a legal risk. Contact details, the projects and the office-accessibility paragraph of the accessibility statement are still placeholders. Shared values (contact details, slide art and palettes, nav hrefs) are defined once at the top.
 - **`src/illustrations.js`** holds every image as inline SVG, drawn as an architect's pencil sketch with watercolour washes. Each one is a function in a private `art` map, and `illustration(name)` returns its SVG string, or `''` for an unknown name. Helpers build the look: `pencil()` (lines in `currentColor` through the `#pencil` filter, so a drawing takes its section's text colour), `wash()`, `hatch()`, `ln()`/`box()` (lines that overshoot their corners), `dim()` (sepia dimension lines), `person()` and `tree()`. The shared filters and patterns come from `sketchDefs`, which `main.js` renders once at the top of the page. Content entries refer to artwork by key (for example `art: 'house'`), so a new illustration needs both an `art` entry here and a matching key in `content.js`.
-- **`src/main.js`** renders the whole page in one step: `render(lang)` sets `<html lang dir>` and the title, assigns `template(content[lang])` to `#app.innerHTML`, then calls `mount()`, which attaches all behaviour with plain DOM queries (language switch, mobile menu, the contact `<dialog>`, the carousel, fade-ins, parallax). Switching language re-renders everything, so `mount()` returns a cleanup function: register window/document listeners through its `on()` helper (an AbortController signal) and timeouts through `later()`, or they will leak across switches. The chosen language is stored in `localStorage` under `lang`.
+- **`src/main.js`** renders the whole page in one step: `render(lang)` sets `<html lang dir>` and the title, assigns `template(content[lang])` to `#app.innerHTML`, then calls `mount()`, which attaches all behaviour with plain DOM queries (language switch, mobile menu, the contact and legal-document `<dialog>`s, the carousel, fade-ins, parallax). Switching language re-renders everything, so `mount()` returns a cleanup function: register window/document listeners through its `on()` helper (an AbortController signal), or they will leak across switches. The chosen language is stored in `localStorage` under `lang`.
 
 Conventions that span files:
 
@@ -26,9 +26,13 @@ Conventions that span files:
 - **`tone`** on heroes and tiles becomes a `tone-<name>` CSS class (`warm`, `clay`, `dark`), and each tone is styled in `style.css`.
 - **Text arrays** (for example `text: ['…', '…']`) are rendered as `<span class="line">` segments by `lines()` to control line breaks.
 - **Carousel slides** set the CSS custom properties `--a` and `--b` from their `palette` values.
-- The contact form does not submit anywhere. Submitting it shows a thank-you message and closes the dialog.
+- **Cards** take `href` (a link) or `action: 'contact'` (a `<button>` that opens the dialog). **Footer and legal links** are `{ label, href }` for a page section or `{ label, doc }` for a legal document; every link must go somewhere real.
+- **Legal documents** (`docs.accessibility`, `docs.privacy`) render in a `<dialog>` opened by any `[data-open-doc="key"]` link, and are addressable as `#accessibility` / `#privacy`. Update the `reviewed` date in `content.js` whenever they change.
+- The site has no server. The contact form composes a `mailto:` message in the visitor's email app (nothing is sent or stored by the site) and says so in the form and the privacy policy. If a real form backend is added, update the form text and the privacy policy to match.
 
 `src/style.css` is a single global stylesheet that uses BEM-style class names (`globalnav__links`, `btn--primary`) and design tokens in `:root`. Animations respect `prefers-reduced-motion`, in both CSS and the carousel's autoplay.
+
+Accessibility is a legal requirement (Israeli Service Accessibility Regulations 2013, standard SI 5568, level AA); keep the site at WCAG 2.1 AA. In particular: keep the skip link and one `h1` with no skipped heading levels; text contrast ≥ 4.5:1 (3:1 for large text and for focus rings, input borders and other UI parts); `:focus-visible` uses `--focus`, which dark sections override to a light colour; no animation runs longer than 5 seconds without a way to stop it; anything that moves must respect `prefers-reduced-motion`; decorative SVGs stay `aria-hidden`; new form fields need a visible `<label>`. The accessibility statement lists what was done, so keep it in step with the site.
 
 RTL: prefer logical properties (`margin-inline-start`, `inset-inline-end`); direction-specific overrides live in the `[dir="rtl"]` block of `style.css`. Phone numbers and emails get `dir="ltr"`.
 

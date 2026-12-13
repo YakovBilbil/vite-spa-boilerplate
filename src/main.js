@@ -1,3 +1,8 @@
+import '@fontsource/heebo/300.css'
+import '@fontsource/heebo/400.css'
+import '@fontsource/heebo/500.css'
+import '@fontsource/frank-ruhl-libre/400.css'
+import '@fontsource/frank-ruhl-libre/500.css'
 import './style.css'
 import { content, defaultLang } from './content.js'
 import { illustration, sketchDefs } from './illustrations.js'
@@ -11,6 +16,10 @@ const button = (b, variant) => {
 }
 const buttons = (p, s) => `<div class="actions">${button(p, 'primary')}${button(s, 'secondary')}</div>`
 const lines = (arr) => arr.map((l) => `<span class="line">${l}</span>`).join(' ')
+// A footer or legal link: a page section ({ href }) or a legal document opened in a dialog ({ doc })
+const link = (l) => l.doc
+  ? `<a href="#${l.doc}" data-open-doc="${l.doc}">${l.label}</a>`
+  : `<a href="${l.href}">${l.label}</a>`
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const logo = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V10l8-6.5 8 6.5v11.5M9.5 21.5v-6h5v6M1.5 11.5 12 2.5l10.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
@@ -22,11 +31,24 @@ const underline = `<svg class="banner__underline" viewBox="0 0 320 18" aria-hidd
 const phoneLink = (phone) => `<a href="tel:${phone.replace(/\s/g, '')}" dir="ltr">${phone}</a>`
 const emailLink = (email) => `<a href="mailto:${email}" dir="ltr">${email}</a>`
 
+const required = '<span class="req" aria-hidden="true">*</span>'
+
+const docHtml = (doc) => `
+  <h2 id="doc-title">${doc.title}</h2>
+  ${doc.sections.map((s) => `
+  <section>
+    ${s.heading ? `<h3>${s.heading}</h3>` : ''}
+    ${(s.paragraphs || []).map((p) => `<p>${p}</p>`).join('')}
+    ${s.list ? `<ul>${s.list.map((li) => `<li>${li}</li>`).join('')}</ul>` : ''}
+  </section>`).join('')}
+  <p class="doc__updated">${doc.updated}</p>`
+
 const template = (c) => {
   const { studio, ui, form, banner, kickers, projects } = c
   const kicker = (id) => (kickers[id] ? `<span class="kicker">${kickers[id]}</span>` : '')
   return `
 ${sketchDefs}
+<a class="skip-link" href="#top">${ui.skip}</a>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="globalnav">
@@ -36,7 +58,7 @@ ${sketchDefs}
       ${c.nav.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}
     </ul>
     <div class="globalnav__tools">
-      <button type="button" class="globalnav__lang" data-lang="${c.switchTo.lang}" lang="${c.switchTo.lang}" aria-label="${c.switchTo.aria}">${c.switchTo.label}</button>
+      <button type="button" class="globalnav__lang" data-lang="${c.switchTo.lang}" lang="${c.switchTo.lang}">${c.switchTo.label}</button>
       <button type="button" class="globalnav__menu" aria-expanded="false" aria-controls="nav-links" aria-label="${ui.menu}">
         <span></span><span></span>
       </button>
@@ -44,7 +66,7 @@ ${sketchDefs}
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="banner">
     <div class="banner__grid" aria-hidden="true"></div>
     <div class="banner__wash" aria-hidden="true"><span></span><span></span></div>
@@ -67,7 +89,8 @@ ${sketchDefs}
     <div class="hero__art" data-speed="0.06">${illustration(h.art)}</div>
   </section>`).join('')}
 
-  <section class="grid" id="services" aria-label="${ui.services}">
+  <section class="grid" id="services" aria-labelledby="services-title">
+    <h2 class="visually-hidden" id="services-title">${ui.services}</h2>
     ${c.tiles.map((t) => `
     <article class="tile ${t.tone ? `tone-${t.tone}` : ''}">
       <h3>${t.title}</h3>
@@ -77,39 +100,44 @@ ${sketchDefs}
     </article>`).join('')}
   </section>
 
-  <section class="gallery" id="projects" aria-roledescription="carousel" aria-label="${ui.gallery}">
-    <div class="section-head">${kicker('projects')}<h2 class="section-title">${projects.heading}</h2></div>
-    <div class="gallery__viewport">
-      <div class="gallery__track">
-        ${projects.slides.map((s, i) => `
-        <figure class="slide" aria-roledescription="slide" aria-label="${ui.slideOf(i + 1, projects.slides.length)}" style="--a:${s.palette[0]};--b:${s.palette[1]}">
-          ${illustration(s.art)}
-          <figcaption><strong>${s.name}</strong><span>${s.place}</span></figcaption>
-        </figure>`).join('')}
+  <section class="gallery" id="projects" aria-labelledby="projects-title">
+    <div class="section-head">${kicker('projects')}<h2 class="section-title" id="projects-title">${projects.heading}</h2></div>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="${ui.gallery}">
+      <div class="gallery__viewport">
+        <div class="gallery__track" aria-live="off">
+          ${projects.slides.map((s, i) => `
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="${ui.slideOf(i + 1, projects.slides.length)}" style="--a:${s.palette[0]};--b:${s.palette[1]}">
+            ${illustration(s.art)}
+            <div class="slide__caption"><strong>${s.name}</strong><span>${s.place}</span></div>
+          </div>`).join('')}
+        </div>
       </div>
-    </div>
-    <div class="gallery__controls">
-      <div class="dots" role="tablist">
-        ${projects.slides.map((s, i) => `<button type="button" role="tab" class="dot" aria-label="${ui.show(s.name)}" data-index="${i}"></button>`).join('')}
+      <div class="gallery__controls">
+        <div class="dots">
+          ${projects.slides.map((s, i) => `<button type="button" class="dot" aria-label="${ui.show(s.name)}" data-index="${i}"></button>`).join('')}
+        </div>
+        <button type="button" class="gallery__toggle" aria-label="${ui.pause}"><span aria-hidden="true">❚❚</span></button>
       </div>
-      <button type="button" class="gallery__toggle" aria-label="${ui.pause}">❚❚</button>
     </div>
 
     <div class="cards">
-      ${c.cards.map((card) => `
-      <a class="card card--${card.id}" href="#${card.id === 'process' ? 'process' : 'contact'}" ${card.id === 'process' ? '' : 'data-open-contact'}>
+      ${c.cards.map((card) => {
+        const body = `
         <span class="card__label">${card.label}</span>
         <strong>${card.title}</strong>
         <span class="card__text">${card.text}</span>
-        <span class="card__cta">${card.cta}</span>
-      </a>`).join('')}
+        <span class="card__cta">${card.cta}</span>`
+        return card.action === 'contact'
+          ? `<button type="button" class="card card--${card.id}" data-open-contact>${body}</button>`
+          : `<a class="card card--${card.id}" href="${card.href}">${body}</a>`
+      }).join('')}
     </div>
   </section>
 
   <section class="process" id="process">
     <div class="section-head">${kicker('process')}<h2 class="section-title">${ui.processTitle}</h2></div>
     <ol class="process__steps">
-      ${c.process.map((p) => `<li><span class="process__num">${p.step}</span><h3>${p.title}</h3><p>${p.text}</p></li>`).join('')}
+      ${c.process.map((p) => `<li><span class="process__num" aria-hidden="true">${p.step}</span><h3>${p.title}</h3><p>${p.text}</p></li>`).join('')}
     </ol>
   </section>
 
@@ -124,91 +152,137 @@ ${sketchDefs}
 <footer class="footer" id="contact">
   <div class="footer__inner">
     <div class="footnotes">${c.footnotes.map((f) => `<p>${f}</p>`).join('')}</div>
-    <div class="footer__cols">
+    <nav class="footer__cols" aria-label="${ui.footerNav}">
       ${c.footer.map((col) => `
       <div class="footer__col">
-        <h4>${col.title}</h4>
-        <ul>${col.links.map((l) => `<li><a href="#top">${l}</a></li>`).join('')}</ul>
+        <h2 class="footer__heading">${col.title}</h2>
+        <ul>${col.links.map((l) => `<li>${link(l)}</li>`).join('')}</ul>
       </div>`).join('')}
-    </div>
+    </nav>
     <p class="footer__more">${ui.footerMore(studio.address, phoneLink(studio.phone))}</p>
     <div class="footer__legal">
       <span>© ${new Date().getFullYear()} ${studio.name}. ${ui.rights}</span>
-      <ul>${ui.legal.map((l) => `<li><a href="#top">${l}</a></li>`).join('')}</ul>
+      <ul>${ui.legal.map((l) => `<li>${link(l)}</li>`).join('')}</ul>
       <span>${ui.region}</span>
     </div>
   </div>
 </footer>
 
-<dialog class="contact" aria-labelledby="contact-title">
-  <form method="dialog" class="contact__form">
-    <button type="button" class="contact__close" aria-label="${form.close}">✕</button>
+<dialog class="contact" aria-labelledby="contact-title" aria-describedby="contact-lead contact-how">
+  <form class="contact__form">
+    <button type="button" class="contact__close" data-close aria-label="${ui.close}"><span aria-hidden="true">✕</span></button>
     <h2 id="contact-title">${form.title}</h2>
-    <p class="contact__lead">${form.lead}</p>
-    <label>${form.name}<input name="name" required autocomplete="name"></label>
-    <label>${form.email}<input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+    <p class="contact__lead" id="contact-lead">${form.lead}</p>
+    <p class="contact__note" id="contact-how">${form.how}</p>
+    <p class="contact__note">${form.required}</p>
+    <label><span>${form.name} ${required}</span><input name="name" required autocomplete="name"></label>
+    <label><span>${form.email} ${required}</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
     <label>${form.type}
       <select name="type">${form.types.map((t) => `<option>${t}</option>`).join('')}</select>
     </label>
     <label>${form.message}<textarea name="message" rows="4" placeholder="${form.placeholder}"></textarea></label>
     <button type="submit" class="btn btn--primary btn--block">${form.submit}</button>
-    <p class="contact__done" hidden>${form.done}</p>
+    <p class="contact__note">${form.privacy} <a href="#privacy" data-open-doc="privacy">${form.privacyLink}</a></p>
+    <p class="contact__done" role="status"></p>
   </form>
+</dialog>
+
+<dialog class="doc" aria-labelledby="doc-title">
+  <div class="doc__inner">
+    <button type="button" class="contact__close" data-close aria-label="${ui.close}"><span aria-hidden="true">✕</span></button>
+    <div class="doc__body"></div>
+  </div>
 </dialog>
 `
 }
 
 // Attaches all behaviour to the freshly rendered page. Returns a cleanup function
-// that removes window/document listeners and stops timers before the next render.
+// that removes window/document listeners and stops the carousel before the next render.
 const mount = (c) => {
   const ac = new AbortController()
   const on = (target, type, fn, opts = {}) => target.addEventListener(type, fn, { ...opts, signal: ac.signal })
-  const timers = new Set()
-  const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn() }, ms); timers.add(id) }
 
   // Language switch
   on(document.querySelector('.globalnav__lang'), 'click', (e) => setLang(e.currentTarget.dataset.lang))
 
-  // Mobile menu
+  // Mobile menu: the button toggles it; choosing a link or pressing Escape closes it
   const menuBtn = document.querySelector('.globalnav__menu')
   const header = document.querySelector('.globalnav')
+  const closeMenu = (refocus) => {
+    if (!header.classList.contains('is-open')) return
+    header.classList.remove('is-open')
+    menuBtn.setAttribute('aria-expanded', 'false')
+    if (refocus) menuBtn.focus()
+  }
   on(menuBtn, 'click', () => {
     const open = header.classList.toggle('is-open')
     menuBtn.setAttribute('aria-expanded', open)
   })
-  document.querySelectorAll('.globalnav__links a').forEach((a) =>
-    on(a, 'click', () => {
-      header.classList.remove('is-open')
-      menuBtn.setAttribute('aria-expanded', 'false')
-    }),
-  )
+  document.querySelectorAll('.globalnav__links a').forEach((a) => on(a, 'click', () => closeMenu(false)))
+  on(document, 'keydown', (e) => { if (e.key === 'Escape') closeMenu(true) })
 
-  // Contact dialog
-  const dialog = document.querySelector('.contact')
-  const form = dialog.querySelector('form')
+  // Dialogs (native <dialog> traps focus, closes on Escape and restores focus on close)
+  document.querySelectorAll('dialog').forEach((d) => {
+    on(d.querySelector('[data-close]'), 'click', () => d.close())
+    on(d, 'click', (e) => { if (e.target === d) d.close() })
+  })
+
+  // Contact dialog. The site has no server, so the form composes an email in the visitor's
+  // own email app (nothing is sent or stored by the site) and says so plainly.
+  const contact = document.querySelector('.contact')
+  const form = contact.querySelector('form')
+  const status = form.querySelector('.contact__done')
   on(document, 'click', (e) => {
     const trigger = e.target.closest('[data-open-contact]')
     if (!trigger) return
     e.preventDefault()
     form.reset()
-    form.querySelector('.contact__done').hidden = true
-    dialog.showModal()
+    status.textContent = ''
+    contact.showModal()
   })
-  on(dialog.querySelector('.contact__close'), 'click', () => dialog.close())
-  on(dialog, 'click', (e) => { if (e.target === dialog) dialog.close() })
   on(form, 'submit', (e) => {
     e.preventDefault()
-    form.querySelector('.contact__done').hidden = false
-    later(() => dialog.close(), 1800)
+    const data = new FormData(form)
+    const f = c.form
+    const body = [`${f.name}: ${data.get('name')}`, `${f.email}: ${data.get('email')}`, `${f.type}: ${data.get('type')}`, '', data.get('message')].join('\n')
+    window.location.href = `mailto:${c.studio.email}?subject=${encodeURIComponent(f.subject(data.get('type')))}&body=${encodeURIComponent(body)}`
+    status.innerHTML = f.done(emailLink(c.studio.email), phoneLink(c.studio.phone))
   })
 
+  // Legal documents (accessibility statement, privacy policy) open in a dialog and have their
+  // own address (#accessibility, #privacy), so they can be linked to directly.
+  const doc = document.querySelector('.doc')
+  const openDoc = (key) => {
+    if (!c.docs[key]) return false
+    doc.querySelector('.doc__body').innerHTML = docHtml(c.docs[key])
+    if (location.hash !== `#${key}`) history.replaceState(null, '', `#${key}`)
+    if (!doc.open) doc.showModal()
+    doc.querySelector('.doc__inner').scrollTop = 0
+    return true
+  }
+  on(doc, 'close', () => {
+    if (c.docs[location.hash.slice(1)]) history.replaceState(null, '', location.pathname + location.search)
+  })
+  on(document, 'click', (e) => {
+    const trigger = e.target.closest('[data-open-doc]')
+    if (!trigger) return
+    e.preventDefault()
+    openDoc(trigger.dataset.openDoc)
+  })
+  on(window, 'hashchange', () => openDoc(location.hash.slice(1)))
+  openDoc(location.hash.slice(1))
+
   // Carousel. Positions are measured relative to the track, so it works in both directions.
+  // It pauses while pointed at or focused, and the toggle stops it for good.
+  const carousel = document.querySelector('.carousel')
   const track = document.querySelector('.gallery__track')
   const slides = [...track.children]
   const dots = [...document.querySelectorAll('.dot')]
   const toggle = document.querySelector('.gallery__toggle')
   let index = 0
   let playing = !reduceMotion
+  let hovered = false
+  let focused = false
   let timer
 
   const show = (i) => {
@@ -219,17 +293,24 @@ const mount = (c) => {
     const offset = (viewport.clientWidth - slide.clientWidth) / 2 - start
     track.style.transform = `translateX(${offset}px)`
     slides.forEach((s, n) => s.classList.toggle('is-active', n === index))
-    dots.forEach((d, n) => d.setAttribute('aria-selected', n === index))
+    dots.forEach((d, n) => (n === index ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')))
   }
   const schedule = () => {
     clearInterval(timer)
-    if (playing) timer = setInterval(() => show(index + 1), 6500)
-    toggle.textContent = playing ? '❚❚' : '▶'
+    const running = playing && !hovered && !focused
+    if (running) timer = setInterval(() => show(index + 1), 6500)
+    // Announce slide changes only while it isn't rotating by itself
+    track.setAttribute('aria-live', running ? 'off' : 'polite')
+    toggle.firstElementChild.textContent = playing ? '❚❚' : '▶'
     toggle.setAttribute('aria-label', playing ? c.ui.pause : c.ui.play)
   }
   dots.forEach((d) => on(d, 'click', () => { show(+d.dataset.index); schedule() }))
   slides.forEach((s, n) => on(s, 'click', () => { show(n); schedule() }))
   on(toggle, 'click', () => { playing = !playing; schedule() })
+  on(carousel, 'pointerenter', () => { hovered = true; schedule() })
+  on(carousel, 'pointerleave', () => { hovered = false; schedule() })
+  on(carousel, 'focusin', () => { focused = true; schedule() })
+  on(carousel, 'focusout', (e) => { if (!carousel.contains(e.relatedTarget)) { focused = false; schedule() } })
   on(window, 'resize', () => show(index))
   show(0)
   schedule()
@@ -240,6 +321,8 @@ const mount = (c) => {
     { threshold: 0.15 },
   )
   document.querySelectorAll('.hero, .tile, .process, .process li, .section-head').forEach((el) => io.observe(el))
+  // Keyboard users may tab into content before it has scrolled into view
+  on(document, 'focusin', (e) => e.target.closest?.('.hero, .tile, .process li')?.classList.add('is-visible'))
 
   // Illustrations assemble piece by piece when revealed: index each SVG child for staggered delays
   document.querySelectorAll('.hero .art, .tile .art').forEach((svg) =>
@@ -273,7 +356,6 @@ const mount = (c) => {
   return () => {
     ac.abort()
     clearInterval(timer)
-    timers.forEach(clearTimeout)
     cancelAnimationFrame(frame)
     io.disconnect()
   }

@@ -1,16 +1,23 @@
 // All copy for the landing page lives here — edit freely.
 // `content.he` and `content.en` share the same shape; Hebrew is the default language.
 // Voice: Avraham speaks in the first person singular ("I"), never "we".
+// Legal: every claim on the site must be true. No invented numbers, awards, press or offers.
 
 export const defaultLang = 'he'
 
-// Contact details shared by both languages. PLACEHOLDERS — replace with the real ones.
+// Contact details shared by both languages, also used in the legal documents.
+// PLACEHOLDERS — replace with the real ones before the site goes live.
 const contact = {
   email: 'hello@ateliernoa.studio',
   phone: '+972 3 555 0142',
 }
+const address = { he: 'שדרות רוטשילד 12, תל אביב', en: '12 Rothschild Blvd, Tel Aviv' }
+
+// Date the accessibility statement and privacy policy were last reviewed.
+const reviewed = { he: '13 בדצמבר 2026', en: '13 December 2026' }
 
 // Shared project artwork and colours, in slide order.
+// PLACEHOLDER PROJECTS — replace with Avraham's real work before launch.
 const slideArt = [
   { art: 'villa', palette: ['#c9b79c', '#8a7358'] },
   { art: 'loft', palette: ['#d9d2c5', '#9c8f7a'] },
@@ -23,6 +30,9 @@ const withArt = (slides) => slides.map((s, i) => ({ ...s, ...slideArt[i] }))
 const navHrefs = ['#architecture', '#interiors', '#services', '#projects', '#process', '#studio']
 const withHrefs = (labels) => labels.map((label, i) => ({ label, href: navHrefs[i] }))
 
+// Legal documents are shown in a dialog; links refer to them by key as { label, doc }.
+// Each section has an optional heading, paragraphs and an optional bullet list.
+
 const he = {
   dir: 'rtl',
   meta: {
@@ -33,40 +43,50 @@ const he = {
     ...contact,
     name: 'אברהם בילביל',
     tagline: 'אדריכל ומעצב פנים',
-    address: 'שדרות רוטשילד 12, תל אביב',
+    address: address.he,
   },
   // Label of the language switch: it names the language it switches *to*.
-  switchTo: { lang: 'en', label: 'English', aria: 'Switch to English' },
+  switchTo: { lang: 'en', label: 'English' },
   ui: {
+    skip: 'דילוג לתוכן הראשי',
     mainNav: 'ניווט ראשי',
+    footerNav: 'קישורים',
     menu: 'תפריט',
     home: 'דף הבית',
     services: 'שירותים',
     gallery: 'פרויקטים נבחרים',
     slideOf: (i, n) => `${i} מתוך ${n}`,
     show: (name) => `הצגת ${name}`,
-    pause: 'השהיה',
-    play: 'הפעלה',
+    pause: 'עצירת הגלילה האוטומטית',
+    play: 'הפעלת הגלילה האוטומטית',
     processTitle: 'איך אני עובד',
     studioTitle: ['כל בית טוב', 'מתחיל בשיחה.'],
     studioCta: 'לתיאום פגישה',
-    footerMore: (address, phone) => `דרכים נוספות ליצירת קשר: ביקור במשרד, ${address}, או שיחת טלפון ל־${phone}.`,
+    footerMore: (addr, phone) => `דרכים נוספות ליצירת קשר: ביקור במשרד, ${addr}, או שיחת טלפון ל־${phone}.`,
     rights: 'כל הזכויות שמורות.',
-    legal: ['פרטיות', 'תנאי שימוש', 'מפת האתר'],
+    legal: [
+      { label: 'הצהרת נגישות', doc: 'accessibility' },
+      { label: 'מדיניות פרטיות', doc: 'privacy' },
+    ],
     region: 'ישראל (עברית)',
+    close: 'סגירה',
   },
   form: {
     title: 'תיאום פגישה',
     lead: 'כמה מילים על המרחב ועל הפרויקט יעזרו לי להתכונן. אחזור אליך תוך שני ימי עבודה.',
+    how: 'שליחת הטופס פותחת את תוכנת הדואר שלך עם הודעה מוכנה. ההודעה נשלחת רק כשלוחצים שם על "שליחה".',
+    required: 'שדות המסומנים בכוכבית (*) הם שדות חובה.',
     name: 'שם',
     email: 'אימייל',
     type: 'סוג הפרויקט',
     types: ['אדריכלות — בנייה חדשה', 'שיפוץ', 'עיצוב פנים', 'חלל מסחרי', 'עוד לא בטוח/ה'],
     message: 'הודעה',
     placeholder: 'מיקום, גודל, לוח זמנים…',
-    submit: 'שליחה',
-    done: 'תודה! אחזור אליך בקרוב.',
-    close: 'סגירה',
+    submit: 'פתיחת ההודעה בדואר',
+    privacy: 'הפרטים משמשים רק למענה לפנייה.',
+    privacyLink: 'למדיניות הפרטיות',
+    subject: (type) => `פנייה מהאתר: ${type}`,
+    done: (email, phone) => `תוכנת הדואר אמורה להיפתח עכשיו עם ההודעה. כדי להשלים, יש לשלוח אותה משם. אם היא לא נפתחה, אפשר לכתוב ישירות ל־${email} או להתקשר ל־${phone}.`,
   },
   nav: withHrefs(['אדריכלות', 'עיצוב פנים', 'שירותים', 'פרויקטים', 'תהליך', 'צור קשר']),
   banner: {
@@ -135,7 +155,7 @@ const he = {
     },
     {
       title: 'תכנון בר־קיימא',
-      text: ['קירור פסיבי, אור טבעי', 'וחומרים שמזדקנים יפה.¹'],
+      text: ['קירור פסיבי, אור טבעי', 'וחומרים שמזדקנים יפה.'],
       art: 'leaf',
       primary: { label: 'למידע נוסף', href: '#process' },
     },
@@ -157,10 +177,11 @@ const he = {
       { name: 'בית הדיונה', place: 'קיסריה · בית פרטי' },
     ]),
   },
+  // A card is a link ({ href }) or opens the contact dialog ({ action: 'contact' }).
   cards: [
-    { id: 'process', label: 'תהליך', title: 'ארבעה שלבים, חזון אחד', text: 'הקשבה · סקיצה · פיתוח · ביצוע', cta: 'איך אני עובד' },
-    { id: 'studio', label: 'אודות', title: '15 שנה. יותר מ־120 מרחבים.', text: 'יחס אישי ויד זהירה בכל פרויקט.', cta: 'קצת עליי' },
-    { id: 'press', label: 'עיתונות', title: 'כתבה ב־Habitat & Form', text: '"אור שמשמש כחומר בנייה."', cta: 'לקריאה' },
+    { id: 'process', label: 'תהליך', title: 'ארבעה שלבים, חזון אחד', text: 'הקשבה · סקיצה · פיתוח · ביצוע', cta: 'איך אני עובד', href: '#process' },
+    { id: 'studio', label: 'ליווי אישי', title: 'מהסקיצה ועד הביצוע', text: 'אני מלווה כל פרויקט באופן אישי, מהרעיון הראשון ועד סוף העבודה באתר.', cta: 'לתיאום פגישה', action: 'contact' },
+    { id: 'press', label: 'שירותים', title: 'אדריכלות, פנים ושיפוץ', text: 'תכנון מלא או ייעוץ ממוקד, לפי מה שהפרויקט צריך.', cta: 'לכל השירותים', href: '#services' },
   ],
   process: [
     { step: '1', title: 'הקשבה', text: 'אני מגיע לשטח, מודד ולומד איך המרחב משמש ביום־יום.' },
@@ -169,16 +190,93 @@ const he = {
     { step: '4', title: 'ביצוע', text: 'אני מלווה את העבודה באתר לצד הקבלנים, עד שגוף התאורה האחרון נתלה.' },
   ],
   footnotes: [
-    '1. החיסכון באנרגיה משתנה לפי המגרש, הכיוון והשימוש. ההערכות מבוססות על פרויקטים שהושלמו.',
     'ההדמיות והאיורים בעמוד זה נועדו להמחשה בלבד. התכנון הסופי תלוי בתנאי המגרש ובאישורי התכנון המקומיים.',
   ],
+  // Footer links point at real destinations only: a section ({ href }) or a legal document ({ doc }).
   footer: [
-    { title: 'שירותים', links: ['אדריכלות', 'עיצוב פנים', 'שיפוץ', 'מסחרי', 'ריהוט וסטיילינג', 'הדמיות תלת־ממד'] },
-    { title: 'פרויקטים', links: ['מגורים', 'מרחבי עבודה', 'אירוח', 'קמעונאות', 'ארכיון'] },
-    { title: 'אודות', links: ['קצת עליי', 'עיתונות', 'בלוג'] },
-    { title: 'עבודה משותפת', links: ['תיאום פגישה', 'מחירים וחבילות', 'שאלות נפוצות', 'ליזמים'] },
-    { title: 'ברשתות', links: ['Instagram', 'Pinterest', 'LinkedIn', 'ניוזלטר'] },
+    { title: 'שירותים', links: [{ label: 'אדריכלות', href: '#architecture' }, { label: 'עיצוב פנים', href: '#interiors' }, { label: 'כל השירותים', href: '#services' }] },
+    { title: 'באתר', links: [{ label: 'פרויקטים', href: '#projects' }, { label: 'תהליך העבודה', href: '#process' }, { label: 'צור קשר', href: '#studio' }] },
+    { title: 'מידע', links: [{ label: 'הצהרת נגישות', doc: 'accessibility' }, { label: 'מדיניות פרטיות', doc: 'privacy' }] },
   ],
+  docs: {
+    accessibility: {
+      title: 'הצהרת נגישות',
+      updated: `תאריך עדכון ההצהרה: ${reviewed.he}`,
+      sections: [
+        {
+          paragraphs: [
+            'חשוב לי שכל אחד ואחת יוכלו להשתמש באתר בקלות ובנוחות, כולל אנשים עם מוגבלות.',
+            'האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568, המבוסס על הנחיות WCAG, ברמת נגישות AA. האתר נבדק מול הנחיות WCAG 2.1 ברמה AA.',
+          ],
+        },
+        {
+          heading: 'מה נעשה באתר',
+          list: [
+            'ניווט מלא באמצעות המקלדת, עם סימון ברור של הרכיב הפעיל וקישור "דילוג לתוכן הראשי" בראש העמוד.',
+            'מבנה כותרות ואזורים תקני, שמאפשר התמצאות בעזרת קוראי מסך.',
+            'ניגודיות צבעים בין טקסט לרקע בהתאם לדרישות התקן.',
+            'התאמה לכל גודל מסך ותמיכה בהגדלת טקסט עד 200% בלי לאבד תוכן.',
+            'כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה. את גלגלת הפרויקטים אפשר לעצור בכפתור ייעודי, והיא נעצרת גם כשמצביעים עליה או מנווטים אליה במקלדת.',
+            'טופס יצירת קשר עם תווית לכל שדה, סימון שדות חובה והודעות שמוקראות לקוראי מסך.',
+            'האיורים באתר הם קישוטיים ומוסתרים מקוראי מסך. כל המידע מופיע גם בטקסט.',
+            'האתר זמין בעברית ובאנגלית, ושפת העמוד מוגדרת כך שקוראי מסך יקריאו אותו נכון.',
+          ],
+        },
+        {
+          heading: 'מגבלות ידועות',
+          paragraphs: ['למרות המאמצים, ייתכן שחלק מהתכנים עדיין אינו נגיש במלואו. אם נתקלת בקושי, אשמח לשמוע ולתקן.'],
+        },
+        {
+          heading: 'הסדרי נגישות במשרד',
+          // PLACEHOLDER — describe the office's physical accessibility before launch.
+          paragraphs: ['[להשלמה: פרטים על נגישות המשרד, למשל חניית נכים, כניסה ללא מדרגות, מעלית ושירותים נגישים. אם המשרד אינו נגיש, יש לציין זאת ואת החלופה, למשל פגישה בבית הלקוח.]'],
+        },
+        {
+          heading: 'פניות בנושא נגישות',
+          paragraphs: [
+            'איש הקשר לנושא נגישות: אברהם בילביל.',
+            `טלפון: <a href="tel:${contact.phone.replace(/\s/g, '')}" dir="ltr">${contact.phone}</a>`,
+            `דואר אלקטרוני: <a href="mailto:${contact.email}" dir="ltr">${contact.email}</a>`,
+            `כתובת: ${address.he}`,
+            'כדי שאוכל לטפל בפנייה, כדאי לציין מה הייתה הבעיה, באיזה חלק של האתר נתקלת בה, ובאיזה דפדפן או טכנולוגיה מסייעת השתמשת.',
+          ],
+        },
+      ],
+    },
+    privacy: {
+      title: 'מדיניות פרטיות',
+      updated: `עודכן לאחרונה: ${reviewed.he}`,
+      sections: [
+        {
+          paragraphs: [`האתר מופעל על ידי אברהם בילביל, ${address.he}. מדיניות זו מסבירה איזה מידע נאסף בעת השימוש באתר ומה נעשה בו, בהתאם לחוק הגנת הפרטיות, התשמ״א–1981.`],
+        },
+        {
+          heading: 'מידע שנאסף באתר',
+          paragraphs: [
+            'האתר אינו משתמש בעוגיות (cookies), בכלים לניתוח תנועה או בפרסום, ואינו שומר מידע אישי בשרת.',
+            'בחירת השפה (עברית או אנגלית) נשמרת בדפדפן שלך בלבד, ואפשר למחוק אותה דרך הגדרות הדפדפן.',
+            'הגופנים והאיורים נטענים מהאתר עצמו, ללא פנייה לשירותים של צד שלישי. כמו בכל אתר, ספק האחסון עשוי לרשום נתונים טכניים בסיסיים, כמו כתובת IP ושעת הגישה, לצורכי אבטחה ותפעול.',
+          ],
+        },
+        {
+          heading: 'פניות אליי',
+          paragraphs: [
+            'טופס יצירת הקשר אינו שולח מידע דרך האתר. הוא פותח את תוכנת הדואר שלך עם הודעה מוכנה, וההודעה נשלחת ממנה.',
+            'הפרטים שנמסרים לי בדואר, בטלפון או בפגישה, כמו שם, פרטי קשר ופרטים על הפרויקט, משמשים רק כדי לענות לפנייה, לתאם פגישה ולתת את השירות המבוקש. אין חובה חוקית למסור אותם, אבל בלעדיהם לא אוכל לחזור אליך.',
+            'המידע אינו נמכר ואינו מועבר לאחרים, אלא אם הדבר נדרש לצורך הפרויקט ובהסכמתך (למשל לקבלן או ליועץ), או על פי דין. הוא נשמר כל עוד הוא נחוץ לטיפול בפנייה ובפרויקט, או כנדרש על פי דין.',
+          ],
+        },
+        {
+          heading: 'הזכויות שלך',
+          paragraphs: [`לפי חוק הגנת הפרטיות, אפשר לבקש לעיין במידע שנשמר עליך, ולבקש לתקן או למחוק מידע שאינו נכון, שלם, ברור או מעודכן. לפניות: <a href="mailto:${contact.email}" dir="ltr">${contact.email}</a>.`],
+        },
+        {
+          heading: 'שינויים במדיניות',
+          paragraphs: ['אם המדיניות תשתנה, הגרסה המעודכנת תפורסם כאן, עם תאריך העדכון.'],
+        },
+      ],
+    },
+  },
 }
 
 const en = {
@@ -191,39 +289,49 @@ const en = {
     ...contact,
     name: 'Avraham Bilbil',
     tagline: 'Architect & Interior Designer',
-    address: '12 Rothschild Blvd, Tel Aviv',
+    address: address.en,
   },
-  switchTo: { lang: 'he', label: 'עברית', aria: 'מעבר לעברית' },
+  switchTo: { lang: 'he', label: 'עברית' },
   ui: {
+    skip: 'Skip to main content',
     mainNav: 'Main',
+    footerNav: 'Links',
     menu: 'Menu',
     home: 'home',
     services: 'Services',
     gallery: 'Selected projects',
     slideOf: (i, n) => `${i} of ${n}`,
     show: (name) => `Show ${name}`,
-    pause: 'Pause',
-    play: 'Play',
+    pause: 'Stop automatic scrolling',
+    play: 'Start automatic scrolling',
     processTitle: 'How I work',
     studioTitle: ['Every good house', 'starts with a conversation.'],
     studioCta: 'Book a meeting',
-    footerMore: (address, phone) => `More ways to reach me: visit the office at ${address} or call ${phone}.`,
+    footerMore: (addr, phone) => `More ways to reach me: visit the office at ${addr} or call ${phone}.`,
     rights: 'All rights reserved.',
-    legal: ['Privacy', 'Terms', 'Sitemap'],
+    legal: [
+      { label: 'Accessibility statement', doc: 'accessibility' },
+      { label: 'Privacy policy', doc: 'privacy' },
+    ],
     region: 'Israel (English)',
+    close: 'Close',
   },
   form: {
     title: 'Book a meeting',
     lead: 'A few words about the space and the project help me prepare. I reply within two working days.',
+    how: 'Submitting the form opens your email app with a ready-made message. Nothing is sent until you press "Send" there.',
+    required: 'Fields marked with an asterisk (*) are required.',
     name: 'Name',
     email: 'Email',
     type: 'Project type',
     types: ['Architecture — new build', 'Renovation', 'Interior design', 'Commercial space', 'Not sure yet'],
     message: 'Message',
     placeholder: 'Location, size, timeline…',
-    submit: 'Send',
-    done: 'Thank you — I’ll be in touch soon.',
-    close: 'Close',
+    submit: 'Open message in email',
+    privacy: 'Your details are used only to reply to you.',
+    privacyLink: 'Privacy policy',
+    subject: (type) => `Website enquiry: ${type}`,
+    done: (email, phone) => `Your email app should now open with the message. To finish, send it from there. If it didn't open, write to ${email} or call ${phone}.`,
   },
   nav: withHrefs(['Architecture', 'Interiors', 'Services', 'Projects', 'Process', 'Contact']),
   banner: {
@@ -291,7 +399,7 @@ const en = {
     },
     {
       title: 'Sustainable Design',
-      text: ['Passive cooling, natural light,', 'and materials that age well.¹'],
+      text: ['Passive cooling, natural light,', 'and materials that age well.'],
       art: 'leaf',
       primary: { label: 'Learn more', href: '#process' },
     },
@@ -314,9 +422,9 @@ const en = {
     ]),
   },
   cards: [
-    { id: 'process', label: 'Process', title: 'Four steps, one vision', text: 'Listen · Sketch · Develop · Build', cta: 'How I work' },
-    { id: 'studio', label: 'About', title: '15 years. 120+ spaces.', text: 'Personal attention and a careful hand on every project.', cta: 'About me' },
-    { id: 'press', label: 'Press', title: 'Featured in Habitat & Form', text: '“Light treated as a building material.”', cta: 'Read more' },
+    { id: 'process', label: 'Process', title: 'Four steps, one vision', text: 'Listen · Sketch · Develop · Build', cta: 'How I work', href: '#process' },
+    { id: 'studio', label: 'Personal service', title: 'From sketch to site', text: 'I see every project through personally, from the first idea to the end of the work on site.', cta: 'Book a meeting', action: 'contact' },
+    { id: 'press', label: 'Services', title: 'Architecture, interiors, renovation', text: 'Full design or focused advice, whatever the project needs.', cta: 'All services', href: '#services' },
   ],
   process: [
     { step: '1', title: 'Listen', text: 'I visit, measure and learn how the space is used day to day.' },
@@ -325,16 +433,92 @@ const en = {
     { step: '4', title: 'Build', text: 'I stay on site with the contractors until the last light is hung.' },
   ],
   footnotes: [
-    '1. Energy savings vary by site, orientation and use. Estimates are based on completed projects.',
     'Renderings and illustrations on this page are for presentation only. Final designs depend on site conditions and local planning approval.',
   ],
   footer: [
-    { title: 'Services', links: ['Architecture', 'Interior Design', 'Renovation', 'Commercial', 'Furniture & Styling', '3D Visualisation'] },
-    { title: 'Projects', links: ['Residential', 'Workplace', 'Hospitality', 'Retail', 'Archive'] },
-    { title: 'About', links: ['About me', 'Press', 'Journal'] },
-    { title: 'Work together', links: ['Book a meeting', 'Fees & packages', 'FAQ', 'For developers'] },
-    { title: 'Follow', links: ['Instagram', 'Pinterest', 'LinkedIn', 'Newsletter'] },
+    { title: 'Services', links: [{ label: 'Architecture', href: '#architecture' }, { label: 'Interior design', href: '#interiors' }, { label: 'All services', href: '#services' }] },
+    { title: 'On this site', links: [{ label: 'Projects', href: '#projects' }, { label: 'How I work', href: '#process' }, { label: 'Contact', href: '#studio' }] },
+    { title: 'Information', links: [{ label: 'Accessibility statement', doc: 'accessibility' }, { label: 'Privacy policy', doc: 'privacy' }] },
   ],
+  docs: {
+    accessibility: {
+      title: 'Accessibility statement',
+      updated: `Statement last updated: ${reviewed.en}`,
+      sections: [
+        {
+          paragraphs: [
+            'I want everyone to be able to use this website easily and comfortably, including people with disabilities.',
+            'The site has been made accessible in line with the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard SI 5568, which is based on the WCAG guidelines, at conformance level AA. The site has been tested against WCAG 2.1 level AA.',
+          ],
+        },
+        {
+          heading: 'What has been done',
+          list: [
+            'Full keyboard navigation, with a clear focus indicator and a "Skip to main content" link at the top of the page.',
+            'A proper structure of headings and landmarks for screen reader users.',
+            'Text and background colours that meet the contrast requirements of the standard.',
+            'A layout that adapts to any screen size and supports text enlargement up to 200% without loss of content.',
+            'The operating system\'s "reduce motion" setting is respected. The projects carousel can be stopped with a dedicated button, and it also pauses when pointed at or reached with the keyboard.',
+            'A contact form with a label for every field, marked required fields and messages that screen readers announce.',
+            'The illustrations are decorative and hidden from screen readers. All information is also given as text.',
+            'The site is available in Hebrew and English, and the page language is set so screen readers pronounce it correctly.',
+          ],
+        },
+        {
+          heading: 'Known limitations',
+          paragraphs: ['Despite these efforts, some content may not yet be fully accessible. If you run into a problem, I would be glad to hear about it and fix it.'],
+        },
+        {
+          heading: 'Accessibility at the office',
+          // PLACEHOLDER — describe the office's physical accessibility before launch.
+          paragraphs: ['[To be completed: details of the office\'s accessibility, such as disabled parking, step-free entrance, lift and accessible toilets. If the office is not accessible, say so and give the alternative, such as a meeting at the client\'s home.]'],
+        },
+        {
+          heading: 'Accessibility enquiries',
+          paragraphs: [
+            'Accessibility contact: Avraham Bilbil.',
+            `Phone: <a href="tel:${contact.phone.replace(/\s/g, '')}" dir="ltr">${contact.phone}</a>`,
+            `Email: <a href="mailto:${contact.email}" dir="ltr">${contact.email}</a>`,
+            `Address: ${address.en}`,
+            'To help me deal with your enquiry, please describe the problem, where on the site you found it, and which browser or assistive technology you were using.',
+          ],
+        },
+      ],
+    },
+    privacy: {
+      title: 'Privacy policy',
+      updated: `Last updated: ${reviewed.en}`,
+      sections: [
+        {
+          paragraphs: [`This website is run by Avraham Bilbil, ${address.en}. This policy explains what information is collected when you use the site and what is done with it, in line with the Israeli Privacy Protection Law, 1981.`],
+        },
+        {
+          heading: 'Information collected on the site',
+          paragraphs: [
+            'The site does not use cookies, analytics or advertising, and does not store personal information on a server.',
+            'Your language choice (Hebrew or English) is stored only in your own browser, and you can delete it in your browser settings.',
+            'Fonts and illustrations are loaded from the site itself, with no requests to third-party services. As with any website, the hosting provider may log basic technical data, such as IP address and time of access, for security and operation.',
+          ],
+        },
+        {
+          heading: 'Contacting me',
+          paragraphs: [
+            'The contact form does not send anything through the website. It opens your email app with a ready-made message, and the message is sent from there.',
+            'Details you give me by email, phone or in a meeting, such as your name, contact details and information about the project, are used only to reply, arrange a meeting and provide the service you asked for. You are under no legal obligation to provide them, but without them I cannot get back to you.',
+            'This information is not sold or passed to anyone else, except where the project requires it and you agree (for example, to a contractor or consultant), or where the law requires it. It is kept only as long as needed for your enquiry and project, or as the law requires.',
+          ],
+        },
+        {
+          heading: 'Your rights',
+          paragraphs: [`Under the Privacy Protection Law you may ask to see the information held about you, and ask for information that is incorrect, incomplete, unclear or out of date to be corrected or deleted. Contact: <a href="mailto:${contact.email}" dir="ltr">${contact.email}</a>.`],
+        },
+        {
+          heading: 'Changes to this policy',
+          paragraphs: ['If this policy changes, the updated version will be published here with the date of the change.'],
+        },
+      ],
+    },
+  },
 }
 
 export const content = { he, en }
