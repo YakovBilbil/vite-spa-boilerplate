@@ -14,9 +14,16 @@
   --night: #060b16;
   --blueprint: #8fbfff;
   --amber: #f2c38a;
-  --font: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  --font: 'Space Grotesk', 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Heebo', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  /* Terminal-style details (kickers, prompt, coordinates) stay monospaced in every language */
+  --code: 'JetBrains Mono', 'Heebo', ui-monospace, SFMono-Regular, Consolas, monospace;
   color-scheme: light;
+}
+/* Hebrew: Heebo leads, so the spaces between Hebrew words aren't monospace-wide */
+:root:lang(he) {
+  --font: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --mono: 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -65,10 +72,18 @@ p { margin: 0; }
 .globalnav__brand { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 14px; font-weight: 700; }
 .globalnav__brand span::after { content: '_'; color: var(--amber); }
 .logo { width: 18px; height: 18px; }
+.globalnav__tools { display: flex; align-items: center; gap: 8px; }
+.globalnav__lang {
+  background: none; border: 1px solid rgba(232,232,237,0.35); border-radius: 6px; color: #e8e8ed;
+  padding: 3px 10px; font-size: 12px; font-weight: 600; line-height: 1.4; transition: border-color 0.2s, background 0.2s;
+}
+.globalnav__lang:hover { border-color: #e8e8ed; background: rgba(255,255,255,0.08); }
+.globalnav__lang:lang(he) { font-family: 'Heebo', sans-serif; }
+.globalnav__lang:lang(en) { font-family: var(--code); }
 .globalnav__links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 12px; }
 .globalnav__links a { opacity: 0.85; transition: opacity 0.2s; }
 .globalnav__links a:hover { opacity: 1; }
-.globalnav__menu { display: none; background: none; border: 0; width: 44px; height: 44px; position: relative; margin-right: -12px; }
+.globalnav__menu { display: none; background: none; border: 0; width: 44px; height: 44px; position: relative; margin-inline-end: -12px; }
 .globalnav__menu span { position: absolute; left: 14px; width: 16px; height: 1.5px; background: #e8e8ed; transition: transform 0.25s; }
 .globalnav__menu span:first-child { top: 18px; }
 .globalnav__menu span:last-child { top: 25px; }
@@ -144,13 +159,13 @@ p { margin: 0; }
   background-size: 200% 100%;
 }
 .banner p { font-size: clamp(17px, 2vw, 22px); margin-top: 14px; line-height: 1.3; color: rgba(255,255,255,0.82); }
-.banner .banner__prompt { font-family: var(--mono); font-size: clamp(14px, 1.8vw, 19px); color: var(--blueprint); margin-top: 22px; }
+.banner .banner__prompt { font-family: var(--code); font-size: clamp(14px, 1.8vw, 19px); color: var(--blueprint); margin-top: 22px; }
 .typed { color: var(--amber); }
-.caret { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 2px; vertical-align: -0.2em; background: var(--amber); }
-.banner__coords { position: absolute; top: 18px; right: 22px; font-family: var(--mono); font-size: 11px; color: rgba(143,191,255,0.6); letter-spacing: 0.04em; }
+.caret { display: inline-block; width: 0.6em; height: 1.1em; margin-inline-start: 2px; vertical-align: -0.2em; background: var(--amber); }
+.banner__coords { position: absolute; top: 18px; right: 22px; font-family: var(--code); font-size: 11px; color: rgba(143,191,255,0.6); letter-spacing: 0.04em; }
 
 /* ---------- Kickers (code-comment labels) ---------- */
-.kicker { display: block; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--blue); margin-bottom: 10px; letter-spacing: 0; }
+.kicker { display: block; font-family: var(--code); font-size: 13px; font-weight: 500; color: var(--blue); margin-bottom: 10px; letter-spacing: 0; }
 .section-head { text-align: center; }
 .section-head .section-title { margin-bottom: 40px; }
 
@@ -258,7 +273,7 @@ p { margin: 0; }
 .process li:hover { border-color: var(--blue); box-shadow: 0 12px 32px rgba(0,113,227,0.12); }
 .process__num {
   display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
-  background: var(--ink); color: var(--amber); font-family: var(--mono); font-size: 13px; font-weight: 700;
+  background: var(--ink); color: var(--amber); font-family: var(--code); font-size: 13px; font-weight: 700;
 }
 .process h3 { font-size: 22px; margin: 16px 0 8px; }
 .process li p { color: var(--ink-2); line-height: 1.5; font-size: 15px; }
@@ -311,8 +326,17 @@ p { margin: 0; }
   font: inherit; font-weight: 400; font-size: 16px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
 }
 .contact input:focus, .contact select:focus, .contact textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,113,227,0.2); }
-.contact__close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--panel); color: var(--ink); }
+.contact__close { position: absolute; top: 14px; inset-inline-end: 14px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--panel); color: var(--ink); }
 .contact__done { text-align: center; color: #1a7f37; font-weight: 600; }
+
+/* ---------- Right-to-left (Hebrew) ---------- */
+[dir="rtl"] .progress { transform-origin: right; background: linear-gradient(270deg, var(--blue), var(--blueprint), var(--amber)); }
+[dir="rtl"] .process__steps::before { transform-origin: right; background: linear-gradient(270deg, var(--blue), var(--blueprint), var(--amber)); }
+[dir="rtl"] .banner h1 .line:last-child { background-image: linear-gradient(270deg, #fff 0%, var(--blueprint) 45%, var(--amber) 100%); }
+[dir="rtl"] .banner__coords { right: auto; left: 22px; }
+/* Hebrew letters need their natural spacing; the tight Latin tracking crowds them */
+:lang(he) body, :lang(he) h1, :lang(he) h2, :lang(he) h3, :lang(he) h4, :lang(he) .btn, :lang(he) .card strong { letter-spacing: 0; }
+:lang(he) .banner h1 { line-height: 1.12; }
 
 /* ---------- Motion ---------- */
 @keyframes blink { 50% { opacity: 0; } }

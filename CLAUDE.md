@@ -13,12 +13,12 @@ There is no test runner, linter, formatter or TypeScript setup. Vite is the only
 
 ## Architecture
 
-This is a single-page landing site for a fictional architecture/interior design studio ("Atelier Noa"), written in vanilla JS with no framework.
+This is a single-page marketing site for the architect and interior designer Avraham Bilbil, written in vanilla JS with no framework. It is bilingual: Hebrew (RTL) by default, with a nav button that switches to English.
 The page is built from three files:
 
-- **`src/content.js`** holds all copy and data as exported plain objects and arrays (nav, banner, heroes, tiles, project slides, cards, process steps, footnotes, footer). Change text here, not in markup.
+- **`src/content.js`** holds all copy and data. `content.he` and `content.en` have the same shape (meta, studio, UI strings, form, nav, banner, kickers, heroes, tiles, project slides, cards, process steps, footnotes, footer); `defaultLang` is `'he'`. Change text here, not in markup, and change it in both languages. Shared values (contact details, slide art and palettes, nav hrefs) are defined once at the top.
 - **`src/illustrations.js`** holds every image as inline SVG. Each one is a function in a private `art` map, and `illustration(name)` returns its SVG string, or `''` for an unknown name. Content entries refer to artwork by key (for example `art: 'house'`), so a new illustration needs both an `art` entry here and a matching key in `content.js`.
-- **`src/main.js`** renders the whole page in one step: a single template string assigned to `#app.innerHTML` and built from the content data. It then attaches all behaviour with plain DOM queries: notice dismissal, mobile menu, the contact `<dialog>`, the carousel and IntersectionObserver fade-ins. Behaviour code runs after rendering and assumes the elements exist.
+- **`src/main.js`** renders the whole page in one step: `render(lang)` sets `<html lang dir>` and the title, assigns `template(content[lang])` to `#app.innerHTML`, then calls `mount()`, which attaches all behaviour with plain DOM queries (notice dismissal, language switch, mobile menu, the contact `<dialog>`, the carousel, fade-ins, typewriter, parallax). Switching language re-renders everything, so `mount()` returns a cleanup function: register window/document listeners through its `on()` helper (an AbortController signal) and timeouts through `later()`, or they will leak across switches. The chosen language is stored in `localStorage` under `lang`.
 
 Conventions that span files:
 
@@ -29,6 +29,8 @@ Conventions that span files:
 - The contact form does not submit anywhere. Submitting it shows a thank-you message and closes the dialog.
 
 `src/style.css` is a single global stylesheet that uses BEM-style class names (`globalnav__links`, `btn--primary`) and design tokens in `:root`. Animations respect `prefers-reduced-motion`, in both CSS and the carousel's autoplay.
+
+RTL: prefer logical properties (`margin-inline-start`, `inset-inline-end`); direction-specific overrides live in the `[dir="rtl"]` block of `style.css`. Hebrew uses the Heebo font (`:root:lang(he)` swaps `--font`/`--mono`); `--code` keeps terminal-style details monospaced in both languages. Phone numbers and emails get `dir="ltr"`.
 
 ## Branches
 
