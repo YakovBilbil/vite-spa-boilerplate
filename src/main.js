@@ -22,6 +22,32 @@ const link = (l) => l.doc
   : `<a href="${l.href}">${l.label}</a>`
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+// ---------- Accessibility settings (the panel) ----------
+// Stored in this browser only and applied as classes on <html>, so they survive language switches.
+const A11Y_KEY = 'a11y'
+const A11Y_SIZES = [1, 1.2, 1.4]
+const a11yDefaults = { contrast: false, size: 0, underline: false, still: false, font: false }
+const loadA11y = () => {
+  try { return { ...a11yDefaults, ...JSON.parse(localStorage.getItem(A11Y_KEY)) } } catch { return { ...a11yDefaults } }
+}
+let a11y = loadA11y()
+const applyA11y = () => {
+  const root = document.documentElement
+  root.classList.toggle('a11y-contrast', a11y.contrast)
+  root.classList.toggle('a11y-underline', a11y.underline)
+  root.classList.toggle('a11y-still', a11y.still)
+  root.classList.toggle('a11y-font', a11y.font)
+  root.style.setProperty('--fs', A11Y_SIZES[a11y.size] ?? 1)
+}
+const saveA11y = () => {
+  try { localStorage.setItem(A11Y_KEY, JSON.stringify(a11y)) } catch { /* storage unavailable: applies for this visit only */ }
+  applyA11y()
+  document.dispatchEvent(new Event('a11ychange'))
+}
+// Motion is off when the system asks for it or the visitor stopped animations in the panel
+const motionOff = () => reduceMotion || a11y.still
+applyA11y()
+
 const logo = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V10l8-6.5 8 6.5v11.5M9.5 21.5v-6h5v6M1.5 11.5 12 2.5l10.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
 // A hand-drawn pencil stroke under the banner heading
@@ -43,12 +69,37 @@ const docHtml = (doc) => `
   </section>`).join('')}
   <p class="doc__updated">${doc.updated}</p>`
 
+// Universal-access figure: a person with open arms inside a circle
+const a11yIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.5 9.4c1.8.5 3.6.8 5.5.8s3.7-.3 5.5-.8M12 10.2v3.6m0 0-2.6 5m2.6-5 2.6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+
+const a11yPanel = (t) => {
+  const toggle = (key, label) => `<button type="button" class="a11y__option" data-a11y="${key}" aria-pressed="${a11y[key]}"><span>${label}</span><span class="a11y__check" aria-hidden="true">✓</span></button>`
+  return `
+<div class="a11y">
+  <button type="button" class="a11y__toggle" aria-expanded="false" aria-controls="a11y-panel">${a11yIcon}<span class="visually-hidden">${t.open}</span></button>
+  <section class="a11y__panel" id="a11y-panel" aria-labelledby="a11y-title" hidden>
+    <h2 id="a11y-title">${t.title}</h2>
+    ${toggle('contrast', t.contrast)}
+    <div class="a11y__sizes" role="group" aria-labelledby="a11y-size-label">
+      <span id="a11y-size-label">${t.textSize}</span>
+      <div>${t.sizes.map((label, i) => `<button type="button" class="a11y__size" data-a11y-size="${i}" aria-pressed="${a11y.size === i}" style="--n:${i}">${label}</button>`).join('')}</div>
+    </div>
+    ${toggle('underline', t.underline)}
+    ${toggle('still', t.still)}
+    ${toggle('font', t.font)}
+    <button type="button" class="a11y__reset">${t.reset}</button>
+    <p class="a11y__note">${t.note} <a href="#accessibility" data-open-doc="accessibility">${t.statement}</a></p>
+  </section>
+</div>`
+}
+
 const template = (c) => {
   const { studio, ui, form, banner, kickers, projects } = c
   const kicker = (id) => (kickers[id] ? `<span class="kicker">${kickers[id]}</span>` : '')
   return `
 ${sketchDefs}
 <a class="skip-link" href="#top">${ui.skip}</a>
+${a11yPanel(c.a11y)}
 <div class="progress" aria-hidden="true"></div>
 
 <header class="globalnav">
@@ -280,7 +331,7 @@ const mount = (c) => {
   const dots = [...document.querySelectorAll('.dot')]
   const toggle = document.querySelector('.gallery__toggle')
   let index = 0
-  let playing = !reduceMotion
+  let playing = !motionOff()
   let hovered = false
   let focused = false
   let timer
@@ -339,7 +390,7 @@ const mount = (c) => {
     const vh = window.innerHeight
     const max = document.documentElement.scrollHeight - vh
     progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
-    if (reduceMotion) return
+    if (motionOff()) { layers.forEach((el) => { el.style.transform = '' }); return }
     layers.forEach((el) => {
       const r = el.parentElement.getBoundingClientRect()
       if (r.bottom < -vh || r.top > 2 * vh) return
@@ -352,6 +403,35 @@ const mount = (c) => {
   on(window, 'scroll', requestTick, { passive: true })
   on(window, 'resize', requestTick)
   onScroll()
+
+  // Accessibility panel: a disclosure that closes on Escape or a click outside it
+  const panelWrap = document.querySelector('.a11y')
+  const panelBtn = panelWrap.querySelector('.a11y__toggle')
+  const panel = panelWrap.querySelector('.a11y__panel')
+  const setPanel = (open, refocus) => {
+    panel.hidden = !open
+    panelBtn.setAttribute('aria-expanded', open)
+    if (open) panel.querySelector('button').focus()
+    else if (refocus) panelBtn.focus()
+  }
+  on(panelBtn, 'click', () => setPanel(panel.hidden, false))
+  on(document, 'keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setPanel(false, true) })
+  on(document, 'click', (e) => { if (!panel.hidden && !panelWrap.contains(e.target)) setPanel(false, false) })
+  const syncPanel = () => {
+    panel.querySelectorAll('[data-a11y]').forEach((b) => b.setAttribute('aria-pressed', a11y[b.dataset.a11y]))
+    panel.querySelectorAll('[data-a11y-size]').forEach((b) => b.setAttribute('aria-pressed', a11y.size === +b.dataset.a11ySize))
+  }
+  panel.querySelectorAll('[data-a11y]').forEach((b) => on(b, 'click', () => { a11y[b.dataset.a11y] = !a11y[b.dataset.a11y]; saveA11y() }))
+  panel.querySelectorAll('[data-a11y-size]').forEach((b) => on(b, 'click', () => { a11y.size = +b.dataset.a11ySize; saveA11y() }))
+  on(panel.querySelector('.a11y__reset'), 'click', () => { a11y = { ...a11yDefaults }; saveA11y() })
+  on(document, 'a11ychange', () => {
+    syncPanel()
+    // Stopping animations also stops the carousel; turning it back on lets it play again
+    playing = !motionOff()
+    schedule()
+    show(index)
+    onScroll()
+  })
 
   return () => {
     ac.abort()

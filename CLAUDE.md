@@ -34,6 +34,12 @@ Conventions that span files:
 
 Accessibility is a legal requirement (Israeli Service Accessibility Regulations 2013, standard SI 5568, level AA); keep the site at WCAG 2.1 AA. In particular: keep the skip link and one `h1` with no skipped heading levels; text contrast ≥ 4.5:1 (3:1 for large text and for focus rings, input borders and other UI parts); `:focus-visible` uses `--focus`, which dark sections override to a light colour; no animation runs longer than 5 seconds without a way to stop it; anything that moves must respect `prefers-reduced-motion`; decorative SVGs stay `aria-hidden`; new form fields need a visible `<label>`. The accessibility statement lists what was done, so keep it in step with the site.
 
+The **accessibility panel** (`a11yPanel()` in `main.js`, strings in `content.*.a11y`) is built in, not a third-party plugin. Its settings (`contrast`, `size`, `underline`, `still`, `font`) are saved in `localStorage` under `a11y` and applied by `applyA11y()` as `a11y-*` classes and the `--fs` variable on `<html>`, so they survive language switches; changing one fires an `a11ychange` event that `mount()` listens to. Consequences for new code:
+- Every `font-size` must be written as `calc(<size> * var(--fs))`, or `var(--fs-h)` for big `clamp()` display headings, so the text-size option works.
+- New sections or components with their own colours need a rule in the `html.a11y-contrast` block (black background, white text, yellow `#ffe14d` links and actions).
+- New animations must stop under `html.a11y-still`. JS motion must check `motionOff()`, not only `prefers-reduced-motion`.
+- Windows contrast themes: the `@media (forced-colors: active)` block removes background images and recolours SVG fills. Anything drawn only with a background (dots, icons) needs `forced-color-adjust: none` with system colours there.
+
 RTL: prefer logical properties (`margin-inline-start`, `inset-inline-end`); direction-specific overrides live in the `[dir="rtl"]` block of `style.css`. Phone numbers and emails get `dir="ltr"`.
 
 Design: classic yet modern and architectural (pencil sketches, drafting grids, warm paper), never a tech or code look. Tokens are graphite `--ink`, `--paper`, `--panel`, sepia `--accent` and `--charcoal`; `--grain` (paper texture) and `--grid` (drafting grid) are layered into section backgrounds. Headings use `--serif` (Frank Ruhl Libre) and body text uses `--sans` (Heebo); both fonts cover Hebrew and Latin.
