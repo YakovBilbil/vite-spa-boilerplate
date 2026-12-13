@@ -38,10 +38,6 @@ const he = {
   // Label of the language switch: it names the language it switches *to*.
   switchTo: { lang: 'en', label: 'English', aria: 'Switch to English' },
   ui: {
-    notice: 'מקבל פרויקטים חדשים של מגורים ומסחר.',
-    noticeCta: 'לתיאום פגישה',
-    noticeLabel: 'הודעה',
-    dismiss: 'סגירת ההודעה',
     mainNav: 'ניווט ראשי',
     menu: 'תפריט',
     home: 'דף הבית',
@@ -199,10 +195,6 @@ const en = {
   },
   switchTo: { lang: 'he', label: 'עברית', aria: 'מעבר לעברית' },
   ui: {
-    notice: 'Now accepting new residential and commercial projects.',
-    noticeCta: 'Book a meeting',
-    noticeLabel: 'Notice',
-    dismiss: 'Dismiss notice',
     mainNav: 'Main',
     menu: 'Menu',
     home: 'home',

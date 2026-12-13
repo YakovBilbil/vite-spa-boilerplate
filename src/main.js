@@ -28,14 +28,6 @@ const template = (c) => {
   return `
 ${sketchDefs}
 <div class="progress" aria-hidden="true"></div>
-${noticeDismissed ? '' : `
-<div class="notice" role="region" aria-label="${ui.noticeLabel}">
-  <p>${ui.notice}</p>
-  <div class="notice__actions">
-    <button type="button" class="notice__cta" data-open-contact>${ui.noticeCta}</button>
-    <button type="button" class="notice__close" aria-label="${ui.dismiss}">✕</button>
-  </div>
-</div>`}
 
 <header class="globalnav">
   <nav class="globalnav__inner" aria-label="${ui.mainNav}">
@@ -57,7 +49,7 @@ ${noticeDismissed ? '' : `
     <div class="banner__grid" data-speed="-0.25" aria-hidden="true"></div>
     <div class="banner__wash" data-speed="-0.15" aria-hidden="true"><span></span><span></span></div>
     <div class="banner__skyline" data-speed="-0.06" aria-hidden="true">${illustration('skyline')}</div>
-    <div class="banner__content" data-speed="-0.25">
+    <div class="banner__content">
       <span class="kicker">${banner.eyebrow}</span>
       <h1>${banner.title.map((t) => `<span class="line">${t}</span>`).join('')}</h1>
       ${underline}
@@ -173,10 +165,6 @@ const mount = (c) => {
   const on = (target, type, fn, opts = {}) => target.addEventListener(type, fn, { ...opts, signal: ac.signal })
   const timers = new Set()
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn() }, ms); timers.add(id) }
-
-  // Notice bar (stays dismissed across language switches)
-  const notice = document.querySelector('.notice')
-  if (notice) on(notice.querySelector('.notice__close'), 'click', () => { noticeDismissed = true; notice.remove() })
 
   // Language switch
   on(document.querySelector('.globalnav__lang'), 'click', (e) => setLang(e.currentTarget.dataset.lang))
@@ -306,7 +294,6 @@ const mount = (c) => {
 // ---------- Language ----------
 const LANG_KEY = 'lang'
 const app = document.querySelector('#app')
-let noticeDismissed = false
 let unmount = () => {}
 
 const storedLang = () => {

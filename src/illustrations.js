@@ -8,7 +8,7 @@ const SEPIA = '#8c4a2f'
 const WASH = { sand: '#d8bf98', clay: '#c98a63', sage: '#94a983', sky: '#9fb9c8', stone: '#b9ae9e' }
 
 // A straight line that overshoots its end points a little, as hand-drafted lines do.
-const ln = (x1, y1, x2, y2, o = 5) => {
+const ln = (x1, y1, x2, y2, o = 3) => {
   const len = Math.hypot(x2 - x1, y2 - y1) || 1
   const ux = ((x2 - x1) / len) * o
   const uy = ((y2 - y1) / len) * o
@@ -235,15 +235,15 @@ export const sketchDefs = `
 <svg class="sketch-defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <filter id="pencil" filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="wobble"/>
-      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="line"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="1" seed="3" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="0.8" xChannelSelector="R" yChannelSelector="G" result="line"/>
       <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="8" result="grain"/>
-      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.9 0 0 0 -0.15" result="grainAlpha"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 0.3" result="grainAlpha"/>
       <feComposite in="line" in2="grainAlpha" operator="in"/>
     </filter>
     <filter id="wash" filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="5" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <path d="M0 0V7" stroke="#2a2724" stroke-width="1" stroke-opacity=".4"/>
