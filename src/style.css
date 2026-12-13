@@ -122,7 +122,6 @@ p { margin: 0; }
   display: grid; place-items: center;
   padding: 90px 20px calc(min(31vw, 390px) + 16px);
   background: var(--grain), radial-gradient(ellipse 70% 60% at 50% 35%, #fffdf9, transparent 75%), var(--paper);
-  --mx: 0; --my: 0;
 }
 .banner__grid {
   position: absolute; inset: -30% 0;
@@ -134,17 +133,14 @@ p { margin: 0; }
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   mask-image: radial-gradient(ellipse 70% 55% at 50% 50%, #000 15%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 50%, #000 15%, transparent 75%);
-  translate: calc(var(--mx) * 16px) calc(var(--my) * 16px);
-  transition: translate 0.8s ease-out;
 }
 /* Two soft watercolour washes */
-.banner__wash { position: absolute; inset: 0; translate: calc(var(--mx) * -30px) calc(var(--my) * -20px); transition: translate 1s ease-out; }
+.banner__wash { position: absolute; inset: 0; }
 .banner__wash span { position: absolute; border-radius: 50%; filter: blur(60px); }
 .banner__wash span:nth-child(1) { width: 460px; height: 380px; inset-inline-start: -6%; top: 6%; background: #e6cfa9; opacity: 0.55; }
 .banner__wash span:nth-child(2) { width: 420px; height: 360px; inset-inline-end: -6%; top: 26%; background: #b9ccd6; opacity: 0.45; }
 .banner__skyline {
   position: absolute; left: 0; right: 0; bottom: 0; max-width: 1200px; margin: 0 auto; color: var(--ink);
-  translate: calc(var(--mx) * 10px) 0; transition: translate 0.8s ease-out;
 }
 .banner__content { position: relative; z-index: 1; }
 .banner h1 { font-size: clamp(40px, 6.2vw, 78px); line-height: 1.1; font-weight: 500; }

@@ -271,17 +271,6 @@ const mount = (c) => {
   on(window, 'resize', requestTick)
   onScroll()
 
-  // Banner layers also follow the pointer slightly
-  const bannerEl = document.querySelector('.banner')
-  if (!reduceMotion) {
-    on(bannerEl, 'pointermove', (e) => {
-      const r = bannerEl.getBoundingClientRect()
-      bannerEl.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
-      bannerEl.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
-    })
-    on(bannerEl, 'pointerleave', () => { bannerEl.style.setProperty('--mx', 0); bannerEl.style.setProperty('--my', 0) })
-  }
-
   return () => {
     ac.abort()
     clearInterval(timer)
