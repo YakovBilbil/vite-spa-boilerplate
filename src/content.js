@@ -38,7 +38,7 @@ const he = {
   dir: 'rtl',
   meta: {
     title: 'אברהם בילביל — אדריכלות ועיצוב פנים',
-    description: 'אברהם בילביל, אדריכל ומעצב פנים. בתים ומרחבי עבודה שקטים, מוארים ומדויקים, מהסקיצה הראשונה ועד הפרט האחרון.',
+    description: 'אברהם בילביל, אדריכל ומעצב פנים. בתים ומרחבי עבודה שקטים, מוארים ומדויקים, מהרעיון הראשון ועד הפרט האחרון.',
   },
   studio: {
     ...contact,
@@ -111,8 +111,8 @@ const he = {
   nav: withHrefs(['אדריכלות', 'עיצוב פנים', 'שירותים', 'פרויקטים', 'אודות', 'תהליך', 'צור קשר']),
   banner: {
     eyebrow: 'אדריכל ומעצב פנים',
-    title: ['אדריכלות ועיצוב פנים', 'שמתחילים בקו של עיפרון.'],
-    text: ['אני מתכנן בתים ומרחבים שקטים, מוארים ומדויקים,', 'מהסקיצה הראשונה ועד הפרט האחרון.'],
+    title: ['אדריכלות ועיצוב פנים', 'שמתחילים בהקשבה.'],
+    text: ['אני מתכנן בתים ומרחבים שקטים, מוארים ומדויקים,', 'מהרעיון הראשון ועד הפרט האחרון.'],
     cta: { label: 'לתיאום פגישה', action: 'contact' },
     secondary: { label: 'לפרויקטים', href: '#projects' },
   },
@@ -196,7 +196,7 @@ const he = {
     heading: 'אדריכלות שמתחילה באנשים',
     paragraphs: [
       'אני מאמין שבית טוב נבנה סביב מי שגר בו: סביב אור הבוקר, הדרך הביתה והמקום שבו כולם נפגשים בערב.',
-      'כל פרויקט מתחיל אצלי בהקשבה ובסקיצת יד, וממשיך בתכנון מדויק עד הפרט האחרון. אני עובד באופן אישי עם כל לקוח, כך שמי שמתכנן הוא גם מי שמלווה את העבודה באתר.',
+      'כל פרויקט מתחיל אצלי בהקשבה, וממשיך בתכנון מדויק עד הפרט האחרון. אני עובד באופן אישי עם כל לקוח, כך שמי שמתכנן הוא גם מי שמלווה את העבודה באתר.',
     ],
     principles: [
       { title: 'אור', text: 'אור טבעי הוא חומר הבנייה הראשון שאני מתכנן איתו.' },
@@ -206,7 +206,7 @@ const he = {
   },
   process: [
     { step: '1', title: 'הקשבה', text: 'אני מגיע לשטח, מודד ולומד איך המרחב משמש ביום־יום.' },
-    { step: '2', title: 'סקיצה', text: 'סקיצות יד ולוחות השראה קובעים את הכיוון לפני כל פרט.' },
+    { step: '2', title: 'קונספט', text: 'רעיון תכנוני ראשון ולוחות השראה קובעים את הכיוון לפני כל פרט.' },
     { step: '3', title: 'פיתוח', text: 'תוכניות, מודלים בתלת־ממד, חומרים ותקציב, שמלוטשים יחד.' },
     { step: '4', title: 'ביצוע', text: 'אני מלווה את העבודה באתר לצד הקבלנים, עד שגוף התאורה האחרון נתלה.' },
   ],
@@ -308,7 +308,7 @@ const en = {
   dir: 'ltr',
   meta: {
     title: 'Avraham Bilbil — Architecture & Interior Design',
-    description: 'Avraham Bilbil, architect and interior designer. Calm, light-filled, precise homes and workplaces, from the first sketch to the last detail.',
+    description: 'Avraham Bilbil, architect and interior designer. Calm, light-filled, precise homes and workplaces, from the first idea to the last detail.',
   },
   studio: {
     ...contact,
@@ -379,8 +379,8 @@ const en = {
   nav: withHrefs(['Architecture', 'Interiors', 'Services', 'Projects', 'About', 'Process', 'Contact']),
   banner: {
     eyebrow: 'Architect & Interior Designer',
-    title: ['Architecture and interiors', 'that begin with a pencil line.'],
-    text: ['I design calm, light-filled and precise homes and spaces,', 'from the first sketch to the last detail.'],
+    title: ['Architecture and interiors', 'that begin with listening.'],
+    text: ['I design calm, light-filled and precise homes and spaces,', 'from the first idea to the last detail.'],
     cta: { label: 'Book a meeting', action: 'contact' },
     secondary: { label: 'View projects', href: '#projects' },
   },
@@ -463,7 +463,7 @@ const en = {
     heading: 'Architecture that starts with people',
     paragraphs: [
       'I believe a good home is built around the people who live in it: the morning light, the way home, the place where everyone meets in the evening.',
-      'Every project starts with listening and a hand sketch, and continues with precise design down to the last detail. I work personally with every client, so the person who designs your home is the one who sees it through on site.',
+      'Every project starts with listening, and continues with precise design down to the last detail. I work personally with every client, so the person who designs your home is the one who sees it through on site.',
     ],
     principles: [
       { title: 'Light', text: 'Daylight is the first building material I design with.' },
@@ -473,7 +473,7 @@ const en = {
   },
   process: [
     { step: '1', title: 'Listen', text: 'I visit, measure and learn how the space is used day to day.' },
-    { step: '2', title: 'Sketch', text: 'Hand sketches and mood boards set the direction before any detail.' },
+    { step: '2', title: 'Concept', text: 'An initial design idea and mood boards set the direction before any detail.' },
     { step: '3', title: 'Develop', text: 'Plans, 3D models, materials and budgets, refined together.' },
     { step: '4', title: 'Build', text: 'I stay on site with the contractors until the last light is hung.' },
   ],
