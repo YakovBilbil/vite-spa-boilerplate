@@ -1,6 +1,6 @@
 import './style.css'
 import { content, defaultLang } from './content.js'
-import { illustration } from './illustrations.js'
+import { illustration, sketchDefs } from './illustrations.js'
 
 const button = (b, variant) => {
   if (!b) return ''
@@ -13,7 +13,10 @@ const buttons = (p, s) => `<div class="actions">${button(p, 'primary')}${button(
 const lines = (arr) => arr.map((l) => `<span class="line">${l}</span>`).join(' ')
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const logo = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12h-6v-7H9v7z" fill="currentColor"/></svg>`
+const logo = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V10l8-6.5 8 6.5v11.5M9.5 21.5v-6h5v6M1.5 11.5 12 2.5l10.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+
+// A hand-drawn pencil stroke under the banner heading
+const underline = `<svg class="banner__underline" viewBox="0 0 320 18" aria-hidden="true"><path class="draw" pathLength="1" style="--d:0.9s" d="M4 12 C 70 4, 180 3, 316 9 M60 15 C 140 10, 220 10, 290 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" filter="url(#pencil)"/></svg>`
 
 // Phone numbers and emails stay left-to-right inside Hebrew text
 const phoneLink = (phone) => `<a href="tel:${phone.replace(/\s/g, '')}" dir="ltr">${phone}</a>`
@@ -23,6 +26,7 @@ const template = (c) => {
   const { studio, ui, form, banner, kickers, projects } = c
   const kicker = (id) => (kickers[id] ? `<span class="kicker">${kickers[id]}</span>` : '')
   return `
+${sketchDefs}
 <div class="progress" aria-hidden="true"></div>
 ${noticeDismissed ? '' : `
 <div class="notice" role="region" aria-label="${ui.noticeLabel}">
@@ -50,19 +54,16 @@ ${noticeDismissed ? '' : `
 
 <main id="top">
   <section class="banner">
-    <div class="banner__grid" data-speed="-0.35" aria-hidden="true"></div>
-    <div class="banner__orbs" data-speed="-0.2" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="banner__skyline" data-speed="-0.08" aria-hidden="true">${illustration('skyline')}</div>
-    <div class="banner__content" data-speed="-0.3">
-      <span class="pill">${banner.eyebrow}</span>
+    <div class="banner__grid" data-speed="-0.25" aria-hidden="true"></div>
+    <div class="banner__wash" data-speed="-0.15" aria-hidden="true"><span></span><span></span></div>
+    <div class="banner__skyline" data-speed="-0.06" aria-hidden="true">${illustration('skyline')}</div>
+    <div class="banner__content" data-speed="-0.25">
+      <span class="kicker">${banner.eyebrow}</span>
       <h1>${banner.title.map((t) => `<span class="line">${t}</span>`).join('')}</h1>
-      <p class="banner__prompt" aria-label="${ui.promptLabel(banner.typed)}">
-        <span aria-hidden="true">${banner.prompt} <span class="typed">${banner.typed[0]}</span><span class="caret"></span></span>
-      </p>
+      ${underline}
       <p>${lines(banner.text)}</p>
-      <div class="actions">${button(banner.cta, 'primary')}</div>
+      ${buttons(banner.cta, banner.secondary)}
     </div>
-    <span class="banner__coords" dir="ltr" aria-hidden="true">N 32.0853° · E 34.7818°</span>
   </section>
 
   ${c.heroes.map((h) => `
@@ -256,25 +257,6 @@ const mount = (c) => {
   document.querySelectorAll('.hero .art, .tile .art').forEach((svg) =>
     [...svg.children].forEach((el, i) => el.style.setProperty('--i', i)),
   )
-
-  // Typewriter in the banner prompt
-  const typed = document.querySelector('.typed')
-  const words = c.banner.typed
-  if (!reduceMotion) {
-    let word = 0
-    let chars = words[0].length
-    let deleting = true
-    const type = () => {
-      const text = words[word]
-      chars += deleting ? -1 : 1
-      typed.textContent = text.slice(0, chars)
-      let delay = deleting ? 45 : 110
-      if (!deleting && chars === text.length) { deleting = true; delay = 1800 }
-      else if (deleting && chars === 0) { deleting = false; word = (word + 1) % words.length; delay = 350 }
-      later(type, delay)
-    }
-    later(type, 2600)
-  }
 
   // Scroll progress + parallax: each [data-speed] element shifts by speed × distance scrolled
   const progressBar = document.querySelector('.progress')
