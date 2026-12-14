@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
+    <!-- Apply a stored dark theme before the first paint (light is the default) -->
+    <script>try { if (localStorage.getItem('theme') === 'dark') { document.documentElement.classList.add('theme-dark'); document.querySelector('meta[name="color-scheme"]').content = 'dark' } } catch (e) {}</script>
     <title>אברהם בילביל — אדריכלות ועיצוב פנים</title>
     <meta name="description" content="אברהם בילביל, אדריכל ומעצב פנים. בתים ומרחבי עבודה שקטים, מוארים ומדויקים, מהרעיון הראשון ועד הפרט האחרון." />
   </head>

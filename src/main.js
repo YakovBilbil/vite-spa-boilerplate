@@ -48,6 +48,24 @@ const saveA11y = () => {
 const motionOff = () => reduceMotion || a11y.still
 applyA11y()
 
+// ---------- Light / dark theme ----------
+// Light is the default; the visitor's choice is stored in this browser only. index.html applies
+// a stored dark theme before the page paints, so there is no flash of the light page.
+const THEME_KEY = 'theme'
+let dark = (() => { try { return localStorage.getItem(THEME_KEY) === 'dark' } catch { return false } })()
+const applyTheme = () => {
+  document.documentElement.classList.toggle('theme-dark', dark)
+  // Tells the browser which scheme the page supports, so it doesn't darken the light page by force
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', dark ? 'dark' : 'only light')
+}
+const setTheme = (isDark) => {
+  dark = isDark
+  try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light') } catch { /* storage unavailable: applies for this visit only */ }
+  applyTheme()
+  document.querySelector('.globalnav__theme')?.setAttribute('aria-pressed', dark)
+}
+applyTheme()
+
 const logo = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5h19M4 21.5V10l8-6.5 8 6.5v11.5M9.5 21.5v-6h5v6M1.5 11.5 12 2.5l10.5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
 // A hand-drawn pencil stroke under the banner heading
@@ -67,6 +85,8 @@ const icons = {
   email: icon('M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7'),
   address: icon('M12 21s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21zM12 12.2a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z'),
 }
+// Theme switch icons: both are rendered and CSS shows the one that fits the current theme
+const themeIcons = `<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
 const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
 const docHtml = (doc) => `
@@ -119,6 +139,7 @@ ${a11yPanel(c.a11y)}
       ${c.nav.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}
     </ul>
     <div class="globalnav__tools">
+      <button type="button" class="globalnav__theme" aria-pressed="${dark}" aria-label="${ui.darkMode}" title="${ui.darkMode}">${themeIcons}</button>
       <button type="button" class="globalnav__lang" data-lang="${c.switchTo.lang}" lang="${c.switchTo.lang}">${c.switchTo.label}</button>
       <button type="button" class="globalnav__menu" aria-expanded="false" aria-controls="nav-links" aria-label="${ui.menu}">
         <span></span><span></span>
@@ -288,6 +309,9 @@ const mount = (c) => {
 
   // Language switch
   on(document.querySelector('.globalnav__lang'), 'click', (e) => setLang(e.currentTarget.dataset.lang))
+
+  // Light / dark theme switch
+  on(document.querySelector('.globalnav__theme'), 'click', () => setTheme(!dark))
 
   // Mobile menu: the button toggles it; choosing a link or pressing Escape closes it
   const menuBtn = document.querySelector('.globalnav__menu')

@@ -42,6 +42,12 @@ The **accessibility panel** (`a11yPanel()` in `main.js`, strings in `content.*.a
 - New animations must stop under `html.a11y-still`. JS motion must check `motionOff()`, not only `prefers-reduced-motion`.
 - Windows contrast themes: the `@media (forced-colors: active)` block removes background images and recolours SVG fills. Anything drawn only with a background (dots, icons) needs `forced-color-adjust: none` with system colours there.
 
+**Light/dark theme**: light is the default. The sun/moon button in the header (`.globalnav__theme`, label `ui.darkMode`) toggles `theme-dark` on `<html>` and stores `theme` (`light`/`dark`) in `localStorage`; a small inline script in `index.html` applies a stored dark theme before first paint, and `<meta name="color-scheme">` is `only light` or `dark` so browsers don't force-darken the light page. Dark mode is the `html.theme-dark` block in `style.css`: it redefines the tokens (and `--grain`/`--grid`) and overrides the few hard-coded light colours. It sits before the high-contrast block, which must keep winning. Consequences for new code:
+- Use the tokens rather than fixed light colours; where a fixed colour is unavoidable (washes, `rgba(251,249,245,…)` backgrounds), add an `html.theme-dark` override, or mix with `var(--paper)` via `color-mix()`.
+- Text on the fixed light `#f3eee6` buttons of dark/clay sections uses `#2a2724`, not `var(--ink)` (which is light in dark mode).
+- Fixed colours inside drawings (`#fffdf8` paper sheets, the `#hatch` pattern, sepia `#8c4a2f`) are recoloured by attribute selectors in both the dark and the high-contrast blocks; keep those values if you reuse them.
+- Check new text at 4.5:1 in both themes: the accessibility statement says dark mode meets the contrast requirements.
+
 RTL: prefer logical properties (`margin-inline-start`, `inset-inline-end`); direction-specific overrides live in the `[dir="rtl"]` block of `style.css`. Phone numbers and emails get `dir="ltr"`.
 
 Design: classic yet modern and architectural (pencil sketches, drafting grids, warm paper), never a tech or code look. Tokens are graphite `--ink`, `--paper`, `--panel`, sepia `--accent` and `--charcoal`; `--grain` (paper texture) and `--grid` (drafting grid) are layered into section backgrounds. Headings use `--serif` (Frank Ruhl Libre) and body text uses `--sans` (Heebo); both fonts cover Hebrew and Latin.

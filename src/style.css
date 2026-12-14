@@ -22,7 +22,7 @@
   /* Text size from the accessibility panel: body text scales fully, display headings half as much */
   --fs: 1;
   --fs-h: calc(1 + (var(--fs) - 1) * 0.5);
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -116,10 +116,10 @@ main:focus { outline: none; }
 
 /* On dark and terracotta backgrounds the buttons invert */
 .tone-clay .btn, .tone-dark .btn, .studio .btn { border-color: #f3eee6; }
-.tone-clay .btn--primary, .tone-dark .btn--primary, .studio .btn--primary { background: #f3eee6; color: var(--ink); }
+.tone-clay .btn--primary, .tone-dark .btn--primary, .studio .btn--primary { background: #f3eee6; color: #2a2724; }
 .tone-clay .btn--primary:hover, .tone-dark .btn--primary:hover, .studio .btn--primary:hover { background: transparent; color: #f3eee6; }
 .tone-clay .btn--secondary, .tone-dark .btn--secondary, .studio .btn--secondary { color: #f3eee6; }
-.tone-clay .btn--secondary:hover, .tone-dark .btn--secondary:hover, .studio .btn--secondary:hover { background: #f3eee6; color: var(--ink); }
+.tone-clay .btn--secondary:hover, .tone-dark .btn--secondary:hover, .studio .btn--secondary:hover { background: #f3eee6; color: #2a2724; }
 
 /* ---------- Scroll progress ---------- */
 .progress {
@@ -217,7 +217,7 @@ main:focus { outline: none; }
 .slide__caption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 32px 24px;
   display: flex; flex-direction: column; gap: 2px;
-  background: linear-gradient(transparent, rgba(251,249,245,0.94) 55%);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 94%, transparent) 55%);
 }
 .slide strong { font-family: var(--serif); font-weight: 500; font-size: calc(clamp(22px, 2.6vw, 34px) * var(--fs-h)); }
 .slide__caption span { font-size: calc(15px * var(--fs)); color: var(--ink-2); }
@@ -271,7 +271,7 @@ main:focus { outline: none; }
 }
 .process.is-visible .process__steps::before { transform: scaleX(1); }
 .process li {
-  position: relative; background: rgba(251,249,245,0.92); border: 1px solid var(--line); border-radius: 2px; padding: 24px;
+  position: relative; background: color-mix(in srgb, var(--paper) 92%, transparent); border: 1px solid var(--line); border-radius: 2px; padding: 24px;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 .process li:hover { border-color: var(--accent-soft); box-shadow: 0 12px 28px rgba(42,39,36,0.08); }
@@ -396,6 +396,55 @@ main:focus { outline: none; }
 /* Leave room so the fixed button never covers the last footer line */
 .footer__inner { padding-bottom: 88px; }
 
+/* ---------- Dark theme (the moon button in the header; light is the default) ----------
+   Drafting at night: warm charcoal paper, light graphite lines, a lighter sepia.
+   Drawings use currentColor, so they follow the text colour by themselves. */
+html.theme-dark {
+  --ink: #ece6dc; --ink-2: #bdb4a7; --ink-3: #958c80;
+  --paper: #1b1916; --panel: #23201c; --panel-2: #2b2723; --line: #3d3832;
+  --accent: #dba37f; --accent-soft: #e2b394; --charcoal: #100f0d; --focus: #e2b394;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grid: linear-gradient(rgba(219,163,127,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(219,163,127,0.06) 1px, transparent 1px);
+  color-scheme: dark;
+}
+html.theme-dark .globalnav { background: rgba(27,25,22,0.9); }
+html.theme-dark .globalnav.is-scrolled { box-shadow: 0 6px 22px rgba(0,0,0,0.35); }
+html.theme-dark .banner { background: var(--grain), radial-gradient(ellipse 70% 60% at 50% 35%, #24211d, transparent 75%), var(--paper); }
+html.theme-dark .banner__grid { opacity: 0.8; }
+html.theme-dark .banner__wash span:nth-child(1) { opacity: 0.14; }
+html.theme-dark .banner__wash span:nth-child(2) { opacity: 0.12; }
+html.theme-dark .hero { background: var(--grain), radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,240,220,0.05), transparent 70%), var(--grid), var(--panel); background-size: auto, auto, 32px 32px, 32px 32px, auto; }
+html.theme-dark .hero.tone-warm { background-color: #282320; }
+html.theme-dark .tone-clay { background: var(--grain), radial-gradient(ellipse 90% 70% at 30% 0%, #7d4129, transparent 70%), #66321e; border-color: #66321e; }
+html.theme-dark .about { background: var(--grain), radial-gradient(ellipse 60% 70% at 80% 30%, rgba(219,163,127,0.08), transparent 70%), var(--paper); }
+html.theme-dark .studio { border-top: 1px solid var(--line); }
+html.theme-dark :is(.dot)::before { background: #8f877b; }
+html.theme-dark :is(.gallery__arrow, .gallery__toggle, .a11y__option, .a11y__size, .a11y__reset, .a11y__panel) { border-color: #8f877b; }
+html.theme-dark .contact input, html.theme-dark .contact select, html.theme-dark .contact textarea { background: var(--panel); border-color: #8f877b; }
+html.theme-dark .contact input:focus, html.theme-dark .contact select:focus, html.theme-dark .contact textarea:focus { box-shadow: 0 0 0 3px rgba(219,163,127,0.2); }
+html.theme-dark .contact__done { color: #a9c98f; }
+html.theme-dark :is(.contact, .doc, .a11y__panel) { box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+html.theme-dark :is(.contact, .doc)::backdrop { background: rgba(0,0,0,0.6); }
+html.theme-dark .a11y__toggle { box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+/* Drawings: the sheets of paper turn dark, hatching and sepia dimension lines lighten */
+html.theme-dark .art rect[fill="#fffdf8"] { fill: #2b2723; stroke: #4a443c; }
+html.theme-dark #hatch path { stroke: #ece6dc; stroke-opacity: 0.3; }
+html.theme-dark .art [stroke="#8c4a2f"] { stroke: #dba37f; }
+html.theme-dark .art [fill="#8c4a2f"], html.theme-dark .art .dim text { fill: #dba37f; }
+@media (max-width: 1060px) {
+  html.theme-dark .globalnav__links { background: rgba(27,25,22,0.98); }
+}
+
+/* Theme switch in the header: a moon in light mode, a sun in dark mode */
+.globalnav__theme {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 7px;
+  background: none; border: 1px solid var(--line); border-radius: 2px; color: var(--ink); transition: border-color 0.2s, background 0.2s;
+}
+.globalnav__theme:hover { border-color: var(--ink); background: var(--panel); }
+.globalnav__theme svg { display: block; width: 100%; height: 100%; }
+.globalnav__theme .icon-sun, html.theme-dark .globalnav__theme .icon-moon { display: none; }
+html.theme-dark .globalnav__theme .icon-sun { display: block; }
+
 /* High contrast: black background, white text, yellow links and actions */
 html.a11y-contrast {
   --ink: #fff; --ink-2: #fff; --ink-3: #fff; --paper: #000; --panel: #000; --panel-2: #000;
@@ -426,7 +475,10 @@ html.a11y-contrast .process__num { border-color: #ffe14d; }
 html.a11y-contrast :is(input, select, textarea) { background: #000; color: #fff; border-color: #fff; }
 html.a11y-contrast .dot::before { background: #fff; }
 html.a11y-contrast .dot[aria-current="true"]::before { background: #ffe14d; }
-html.a11y-contrast .gallery__toggle, html.a11y-contrast .globalnav__lang, html.a11y-contrast .contact__close { background: #000; color: #fff; border: 1px solid #fff; }
+html.a11y-contrast .gallery__toggle, html.a11y-contrast .globalnav__lang, html.a11y-contrast .globalnav__theme, html.a11y-contrast .contact__close { background: #000; color: #fff; border: 1px solid #fff; }
+/* Sheets of paper in the drawings turn black, so the white lines on them stay visible */
+html.a11y-contrast .art rect[fill="#fffdf8"] { fill: #000; stroke: #fff; }
+html.a11y-contrast #hatch path { stroke: #fff; stroke-opacity: 0.5; }
 html.a11y-contrast .globalnav__menu span { background: #fff; }
 html.a11y-contrast .contact__done { color: #fff; }
 html.a11y-contrast .a11y__toggle { background: #ffe14d; color: #000; border-color: #000; }
@@ -467,7 +519,7 @@ html.a11y-still .process__steps::before { transform: none !important; }
   .method, .tile, .process li, .slide { border: 1px solid CanvasText; }
   .art { forced-color-adjust: auto; }
   .art [filter="url(#wash)"] { display: none; }
-  .btn, .a11y__toggle, .gallery__toggle, .gallery__arrow, .globalnav__lang { border: 2px solid ButtonText; }
+  .btn, .a11y__toggle, .gallery__toggle, .gallery__arrow, .globalnav__lang, .globalnav__theme { border: 2px solid ButtonText; }
   .globalnav__links a[aria-current] { text-decoration: underline; }
   .skip-link:focus { outline: 2px solid Highlight; }
 }
@@ -578,5 +630,7 @@ html.a11y-still .process__steps::before { transform: none !important; }
   .globalnav__tools { flex-shrink: 0; }
   .logo { width: 22px; height: 22px; }
   .globalnav__lang { padding: 5px 10px; }
+  .globalnav__tools { gap: 6px; }
+  .globalnav__theme { width: 34px; height: 34px; padding: 6px; }
   .globalnav__menu { margin-inline-end: -6px; }
 }

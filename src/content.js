@@ -15,7 +15,7 @@ const contact = {
 const address = { he: 'שדרות רוטשילד 12, תל אביב', en: '12 Rothschild Blvd, Tel Aviv' }
 
 // Date the accessibility statement and privacy policy were last reviewed.
-const reviewed = { he: '13 בדצמבר 2026', en: '13 December 2026' }
+const reviewed = { he: '14 בדצמבר 2026', en: '14 December 2026' }
 
 // Shared project artwork and colours, in slide order.
 // PLACEHOLDER PROJECTS — replace with Avraham's real work before launch.
@@ -75,6 +75,7 @@ const he = {
     ],
     region: 'ישראל (עברית)',
     close: 'סגירה',
+    darkMode: 'מצב כהה',
   },
   // The accessibility panel (button at the bottom corner of the page)
   a11y: {
@@ -239,6 +240,7 @@ const he = {
             'התאמה לכל גודל מסך ותמיכה בהגדלת טקסט עד 200% בלי לאבד תוכן.',
             'תפריט "התאמות נגישות" (הכפתור בפינת המסך) מאפשר להפעיל ניגודיות גבוהה, להגדיל את הטקסט בשתי דרגות, להדגיש קישורים, לעצור את כל האנימציות ולעבור לגופן קריא יותר. ההגדרות נשמרות בדפדפן.',
             'האתר מותאם גם לערכות הניגודיות של Windows (מצב ניגודיות גבוהה).',
+            'מצב כהה, שאפשר להפעיל בכפתור הירח בראש העמוד, עומד אף הוא בדרישות הניגודיות. הבחירה נשמרת בדפדפן.',
             'כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה. את גלגלת הפרויקטים אפשר לעצור בכפתור ייעודי, והיא נעצרת גם כשמצביעים עליה או מנווטים אליה במקלדת. בין הפרויקטים אפשר לעבור בכפתורי "הקודם" ו"הבא" או בהחלקה.',
             'הקישור לאזור שבו נמצאים כרגע מסומן בתפריט הראשי, גם לקוראי מסך.',
             'טופס יצירת קשר עם תווית לכל שדה, סימון שדות חובה והודעות שמוקראות לקוראי מסך.',
@@ -278,7 +280,7 @@ const he = {
           heading: 'מידע שנאסף באתר',
           paragraphs: [
             'האתר אינו משתמש בעוגיות (cookies), בכלים לניתוח תנועה או בפרסום, ואינו שומר מידע אישי בשרת.',
-            'בחירת השפה (עברית או אנגלית) נשמרת בדפדפן שלך בלבד, ואפשר למחוק אותה דרך הגדרות הדפדפן.',
+            'בחירת השפה (עברית או אנגלית), מצב התצוגה (בהיר או כהה) והגדרות הנגישות נשמרים בדפדפן שלך בלבד, ואפשר למחוק אותם דרך הגדרות הדפדפן.',
             'הגופנים והאיורים נטענים מהאתר עצמו, ללא פנייה לשירותים של צד שלישי. כמו בכל אתר, ספק האחסון עשוי לרשום נתונים טכניים בסיסיים, כמו כתובת IP ושעת הגישה, לצורכי אבטחה ותפעול.',
           ],
         },
@@ -344,6 +346,7 @@ const en = {
     ],
     region: 'Israel (English)',
     close: 'Close',
+    darkMode: 'Dark mode',
   },
   a11y: {
     open: 'Accessibility options',
@@ -505,6 +508,7 @@ const en = {
             'A layout that adapts to any screen size and supports text enlargement up to 200% without loss of content.',
             'The "Accessibility options" menu (the button in the corner of the screen) turns on high contrast, enlarges text in two steps, underlines links, stops all animations and switches to a more readable font. Your settings are saved in your browser.',
             'The site also works with Windows contrast themes (high contrast mode).',
+            'A dark mode, switched on with the moon button at the top of the page, also meets the contrast requirements. Your choice is saved in your browser.',
             'The operating system\'s "reduce motion" setting is respected. The projects carousel can be stopped with a dedicated button, and it also pauses when pointed at or reached with the keyboard. You can move between projects with the "Previous" and "Next" buttons or by swiping.',
             'The main menu marks the section you are currently in, for screen readers too.',
             'A contact form with a label for every field, marked required fields and messages that screen readers announce.',
@@ -544,7 +548,7 @@ const en = {
           heading: 'Information collected on the site',
           paragraphs: [
             'The site does not use cookies, analytics or advertising, and does not store personal information on a server.',
-            'Your language choice (Hebrew or English) is stored only in your own browser, and you can delete it in your browser settings.',
+            'Your language (Hebrew or English), display mode (light or dark) and accessibility settings are stored only in your own browser, and you can delete them in your browser settings.',
             'Fonts and illustrations are loaded from the site itself, with no requests to third-party services. As with any website, the hosting provider may log basic technical data, such as IP address and time of access, for security and operation.',
           ],
         },
