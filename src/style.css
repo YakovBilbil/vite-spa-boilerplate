@@ -416,6 +416,8 @@ html.theme-dark .banner__wash span:nth-child(2) { opacity: 0.12; }
 html.theme-dark .hero { background: var(--grain), radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,240,220,0.05), transparent 70%), var(--grid), var(--panel); background-size: auto, auto, 32px 32px, 32px 32px, auto; }
 html.theme-dark .hero.tone-warm { background-color: #282320; }
 html.theme-dark .tone-clay { background: var(--grain), radial-gradient(ellipse 90% 70% at 30% 0%, #7d4129, transparent 70%), #66321e; border-color: #66321e; }
+/* The dark tile would vanish into the dark page, so it turns into a lighter graphite with a sepia glow */
+html.theme-dark .tile.tone-dark { background: var(--grain), radial-gradient(ellipse 85% 70% at 50% 100%, rgba(219,163,127,0.22), transparent 70%), #36302a; border-color: #6b5a4b; }
 html.theme-dark .about { background: var(--grain), radial-gradient(ellipse 60% 70% at 80% 30%, rgba(219,163,127,0.08), transparent 70%), var(--paper); }
 html.theme-dark .studio { border-top: 1px solid var(--line); }
 html.theme-dark :is(.dot)::before { background: #8f877b; }
