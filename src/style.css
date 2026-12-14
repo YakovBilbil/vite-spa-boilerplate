@@ -555,6 +555,12 @@ html.a11y-still .process__steps::before { transform: none !important; }
   .tile p { font-size: calc(16px * var(--fs)); margin-top: 4px; }
   .services, .about { padding-top: 72px; }
   .section-intro { margin-top: -24px; margin-bottom: 32px; }
+  /* Carousel controls: arrows and dots on one row, pause centred below,
+     so the row stays clear of the floating accessibility button in the corner */
+  .gallery__controls { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; justify-items: center; column-gap: 8px; row-gap: 12px; }
+  .gallery__toggle { grid-column: 1 / -1; }
+  .gallery__arrow { width: 40px; height: 40px; padding: 10px; }
+  .dots { gap: 0; }
   /* Smaller accessibility button, so it covers less of the page (still a 40px touch target) */
   .a11y__toggle { width: 40px; height: 40px; padding: 7px; inset-inline-start: 12px; bottom: 12px; box-shadow: 0 4px 12px rgba(42,39,36,0.28); }
   .a11y__panel { inset-inline-start: 12px; bottom: 62px; width: min(320px, calc(100vw - 24px)); max-height: calc(100vh - 80px); }
